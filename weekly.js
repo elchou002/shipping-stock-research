@@ -85,7 +85,8 @@ async function load(){
  await Promise.all(codes.map(async code=>{try{const r=await fetch("data/"+code+".json",{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);feeds[code]=validate(await r.json(),code)}catch(e){$("quality-"+code).textContent="資料讀取失敗；請稍後重新整理。";error($("chart-"+code),"目前資料無法讀取")}}));
  const list=codes.map(c=>feeds[c]).filter(Boolean);if(!list.length){$("auto-status").textContent="目前未能讀取資料。";return}
  const dates=list.map(x=>x.as_of).sort();$("auto-stamp").textContent=dates[0];$("auto-status").textContent=list.length===2?(dates[0]===dates[1]?"已載入兩檔週報，資料截止 "+dates[0]:"更新日期不同；比較僅用共同完成週："+dates.join(" / ")):"部分資料未載入；不顯示雙股比較";
- render()
+ render();
+ codes.forEach(code=>{if(feeds[code])window.ResearchUnread?.record(code,feeds[code])});
 }
 $("auto-basis").addEventListener("change",render);$("auto-range").addEventListener("change",render);
 let pending;window.addEventListener("resize",()=>{clearTimeout(pending);pending=setTimeout(render,150)});load()
