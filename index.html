@@ -90,12 +90,34 @@
 .watch-list li+li{margin-top:6px}.full-report{border-top:1px solid var(--line);margin-top:15px;padding-top:6px}
 .full-report .report-body{max-height:none;overflow:visible}
 @media(max-width:390px){.weekly-fact{padding:8px}.weekly-fact strong{font-size:15px}.level-value{font-size:14px}}
+
+/* Morning reports */
+.morning-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}.morning-status-item{padding:14px 16px;border:1px solid var(--line);border-radius:9px;background:#f8fafb;min-width:0}.morning-status-item strong{display:block;font-size:18px;margin:4px 0}.morning-status-item p{margin:4px 0 0}.morning-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}.morning-toolbar label{font-size:13px;color:var(--muted)}.morning-toolbar select{max-width:100%;min-width:0}.morning-report h3{margin:10px 0 4px;font-size:23px}.morning-report h4{margin:20px 0 8px;font-size:17px}.morning-report .morning-meta{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--muted);font-size:13px}.morning-report .morning-quality{border-left:3px solid var(--accent2);padding:12px 14px;margin:16px 0;background:#fff7ed;color:#674323;border-radius:6px;overflow-wrap:anywhere}.morning-report .morning-analysis{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.morning-report .morning-sources{padding-left:20px;overflow-wrap:anywhere}.morning-report table{min-width:650px}.morning-report td{vertical-align:top;white-space:normal;overflow-wrap:anywhere}.morning-report .morning-watch{padding-left:20px}.morning-report .small{overflow-wrap:anywhere}.morning-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px}
+@media(max-width:700px){.morning-status-grid{grid-template-columns:1fr}.morning-toolbar{display:grid;grid-template-columns:1fr}.morning-toolbar select{width:100%}.morning-report h3{font-size:20px}}
 </style></head>
 <body>
-<header class="top"><div class="wrap"><div class="brand">航運股研究</div><nav aria-label="網站導覽"><a href="#overview">行情總覽</a><a href="#weekly-auto">週線比較</a><a href="#watch">追蹤清單</a><a href="#sources">資料來源</a></nav></div></header>
+<header class="top"><div class="wrap"><div class="brand">航運股研究</div><nav aria-label="網站導覽"><a href="#morning">慧洋晨報</a><a href="#overview">行情總覽</a><a href="#weekly-auto">週線比較</a><a href="#watch">追蹤清單</a><a href="#sources">資料來源</a></nav></div></header>
 <section class="hero"><div class="wrap"><div><h1>長榮 × 慧洋</h1><p>以一致的研究口徑比較貨櫃與散裝航運，追蹤交易價格、技術趨勢、運價及籌碼訊號。</p></div><div class="stamp">共同資料截止（非即時）<strong id="auto-stamp">讀取中</strong></div></div></section>
 <main class="wrap main">
-<div class="notice" role="note">每週研究排程完成後，將公開行情、週線及研究週報同步發布於本網站。兩種價格口徑均保留，所有資料日期與核對限制皆明示；不發布個人持股、成本及未經核對的數據。</div>
+<div class="notice" role="note">每日晨報及每週研究排程完成查核後，將可公開行情與研究報告同步發布於本網站。兩種價格口徑均保留，所有資料日期與核對限制皆明示；不發布個人持股、成本及未經核對的數據。</div>
+
+<section class="section" id="morning" aria-labelledby="morning-heading">
+  <div class="sectionhead"><h2 id="morning-heading">慧洋-KY 2637 晨報</h2><span class="sub">每日 06:00 · 08:11｜台灣時間</span></div>
+  <article class="card">
+    <div class="morning-status-grid" id="morning-latest" aria-label="各晨報最新版本"></div>
+    <p id="morning-status" class="sub" role="status" aria-live="polite">正在載入晨報及歷史紀錄…</p>
+    <div class="morning-toolbar">
+      <label for="morning-kind">報告類型</label>
+      <select id="morning-kind" class="field"><option value="all">全部晨報</option><option value="morning">06:00 晨報</option><option value="morning_update">08:11 資料更新與晨報</option></select>
+      <label for="morning-history">報告日期與版本</label>
+      <select id="morning-history" class="field" aria-label="報告日期與版本" disabled><option>尚無報告</option></select>
+    </div>
+    <div class="morning-report" id="morning-report" aria-live="polite"><p class="sub">尚未載入報告。</p></div>
+    <div class="morning-links"><a class="small" href="data/2637-morning.json" download>下載 06:00 晨報歷史（JSON）</a><a class="small" href="data/2637-morning-update.json" download>下載 08:11 晨報歷史（JSON）</a></div>
+    <p class="small">網站刊登已查核且允許公開重用的研究資料。缺漏或未取得授權者列明限制，不以歷史快照冒充最新行情；券商分點模型不等於實際法人持倉，行情研究不構成買賣建議。</p>
+  </article>
+</section>
+
 <section id="overview" aria-label="自動更新週報" class="section">
 <div class="sectionhead"><h2>最新週K與研究週報</h2><span class="sub">每週六由研究排程發布 · 非即時行情</span></div>
 <div class="card" style="padding:15px 20px;margin-bottom:14px"><div class="controls" style="margin:0"><label for="auto-basis">價格口徑</label><select class="field" id="auto-basis"><option value="raw">未還原</option><option value="adj">現金除息調整</option></select><label for="auto-range">顯示區間</label><select class="field" id="auto-range"><option value="52">最近52週</option><option value="104">最近104週</option><option value="9999">完整歷史</option></select></div><p id="auto-status" role="status" class="small" style="margin:9px 0 0">載入週報資料中…</p></div>
@@ -154,4 +176,4 @@ $("stock").addEventListener("change",render);$("clear").addEventListener("click"
 $("template").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob(["date,open,high,low,close,volume\n"],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="daily_ohlcv_template.csv";a.click();URL.revokeObjectURL(url)});
 window.addEventListener("resize",draw);draw();
 </script>
-<script src="weekly.js?v=readable-20261228" defer></script><script src="cross-year.js?v=20261228" defer></script><script src="freight.js?v=month-20261228" defer></script></body></html>
+<script src="morning.js?v=20261228" defer></script><script src="weekly.js?v=readable-20261228" defer></script><script src="cross-year.js?v=20261228" defer></script><script src="freight.js?v=month-20261228" defer></script></body></html>
