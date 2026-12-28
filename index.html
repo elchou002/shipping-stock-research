@@ -139,12 +139,23 @@ html{scroll-behavior:auto}
 @media(max-width:620px){.portal-hero{padding:28px 0 31px}.portal-hero .stamp{border:0;border-top:1px solid #7ea1ac;padding:13px 0 0;margin-top:18px}.portal-feature-grid,.portal-grid{grid-template-columns:1fr;gap:12px}.portal-card,.portal-card.feature{padding:20px;min-height:150px}.portal-card.feature.secondary{padding-top:17px}.portal-card.feature h3{font-size:23px}.portal-card p{max-width:none}.portal-card .portal-card-bottom{margin-top:13px}.portal-intro{margin-bottom:12px}.route-bar{align-items:flex-start}.route-back{padding:8px 10px}.top nav{gap:9px}.top nav a{font-size:12px;min-height:30px}.portal-hero .hero-desc{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.portal-card{transition:none}.portal-card:hover{transform:none}}
 
+
+/* Unread publication indicator (only scheduled research routes). */
+.research-unread-badge[hidden],.research-unread-nav-dot[hidden]{display:none!important}
+.portal-card.research-unread h3{color:#b21e27}
+.portal-card.feature.primary.research-unread h3{color:#b21e27;background:#fff0ef;border-radius:7px;padding:6px 9px;width:fit-content;max-width:100%}
+.research-unread-badge{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 7px;border:1px solid #ffd1d1;border-radius:5px;background:#fff1f1;color:#a31622;font-size:11px;font-weight:750;letter-spacing:0;line-height:1.3;white-space:nowrap}
+.top nav a.research-unread{color:#ffb3b3;font-weight:750}
+.research-unread-nav-dot{display:inline-block;width:7px;height:7px;margin-left:5px;border-radius:50%;background:#ff8585;color:transparent;font-size:0;overflow:hidden;flex-shrink:0}
+.portal-unread-hint{margin:0;font-size:13px;color:var(--muted)}
+@media(max-width:620px){.portal-intro{align-items:flex-start;flex-direction:column;gap:4px}.research-unread-badge{margin-left:6px}}
+
 </style></head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="#home">航運股研究</a><nav aria-label="網站導覽"><a href="#home">首頁</a><a href="#morning">慧洋晨報</a><a href="#overview">個股週K</a><a href="#weekly-auto">週線比較</a><a href="#freight">運價</a><a href="#watch">跨年研究</a><a href="#sources">資料來源</a></nav></div></header>
 <section class="hero portal-hero" id="page-hero"><div class="wrap"><div><h1>航運股研究</h1><p class="hero-market">長榮 2603 × 慧洋-KY 2637</p><p class="hero-desc">晨報、週K、運價與行情展望，在同一個研究入口持續追蹤。</p></div><div class="stamp">兩檔週K共同資料截止（非即時）<strong id="auto-stamp">讀取中</strong></div></div></section>
 <main class="wrap main">
-<section id="home" data-view="home" aria-labelledby="portal-heading"><div class="portal-intro"><h2 id="portal-heading">研究專區</h2></div>
+<section id="home" data-view="home" aria-labelledby="portal-heading"><div class="portal-intro"><h2 id="portal-heading">研究專區</h2><p class="portal-unread-hint">紅色標題表示有未讀更新，進入專區即恢復原色。</p></div>
 <div class="portal-feature-grid">
 <a class="portal-card feature primary" href="#morning"><div><h3>慧洋晨報</h3><p>每日股價、技術面、法人籌碼、主要外資分點與成本帶、航運指標及產業研究。</p></div><div class="portal-card-bottom"><strong>每日 06:00・08:11</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
 <a class="portal-card feature secondary" href="#overview"><div><h3>個股行情與週K</h3><p>長榮與慧洋各自的週K圖、均線、趨勢線、突破訊號及完整易讀研究週報。</p></div><div class="portal-card-bottom"><strong>每週六 08:00</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
@@ -240,6 +251,107 @@ $("template").addEventListener("click",()=>{const url=URL.createObjectURL(new Bl
 window.addEventListener("resize",draw);draw();
 </script>
 
+
+<script>
+/* Research update notifications: versions are taken from the actual published feeds. */
+(function(){
+"use strict";
+const routes={morning:["morning","morning_update"],overview:["2603","2637"],"weekly-auto":["2603","2637"],freight:["freight"],watch:["daily","weekly"]};
+const files={morning:"data/2637-morning.json",morning_update:"data/2637-morning-update.json","2603":"data/2603.json","2637":"data/2637.json",freight:"data/cross-year-freight.json",daily:"data/cross-year-daily.json",weekly:"data/cross-year-weekly.json"};
+const prefix="shipping-stock-research:read:v1:";
+const loaded=Object.create(null),latest=Object.create(null),memory=Object.create(null);
+let active="home",checking=false,lastCheck=Date.now();
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const isDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v);
+const ordered=v=>Array.isArray(v)?v.map(ordered):v&&typeof v==="object"?Object.fromEntries(Object.keys(v).sort().map(k=>[k,ordered(v[k])])):v;
+// A deterministic non-security fingerprint additionally detects corrections with the same ID.
+function digest(value){
+ const s=JSON.stringify(ordered(value));let a=2166136261,b=0x9e3779b9;
+ for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b^c,2246822519);}
+ return s.length.toString(36)+"-"+(a>>>0).toString(36)+"-"+(b>>>0).toString(36);
+}
+function version(feed,d){
+ if(!d||d.schema_version!==1||!has(files,feed))throw Error("Invalid feed");
+ if(feed==="2603"||feed==="2637"){
+  if(d.stock_code!==feed||!isDate(d.as_of)||!isDate(d.report_date)||!Array.isArray(d.rows)||d.rows.length<2||d.weekly_count!==d.rows.length||d.rows.at(-1)?.[2]!==d.as_of||typeof d.report!=="string"||typeof d.quality_note!=="string")throw Error("Invalid weekly feed");
+  return [d.as_of,d.report_date,digest({rows:d.rows,report:d.report,readable_report:d.readable_report,quality_note:d.quality_note,basis_note:d.basis_note})].join("|");
+ }
+ if(d.kind!==feed||!Array.isArray(d.entries))throw Error("Invalid archive");
+ const morning=feed==="morning"||feed==="morning_update",freight=feed==="freight";
+ if(morning&&d.stock_code!=="2637")throw Error("Invalid stock");
+ const dateField=morning?"report_date":"date",timeField=freight?"checked_at":"generated_at";
+ const entries=d.entries.filter(e=>e&&isDate(e[dateField])&&Number.isFinite(Date.parse(e[timeField]))&&(morning?(typeof e.id==="string"&&["verified","partial","status_only"].includes(e.status)):(e[dateField]>="2026-12-28"&&e[dateField]<="2027-02-28"&&(freight?Array.isArray(e.indices):typeof e.id==="string"&&Array.isArray(e.stocks)))));
+ if(!entries.length){if(d.entries.length)throw Error("No valid entries");return null}
+ entries.sort((a,b)=>b[dateField].localeCompare(a[dateField])||(morning?Date.parse(b[timeField])-Date.parse(a[timeField]):b[timeField].localeCompare(a[timeField])));
+ const e=entries[0];return [e.id||e[dateField],e[dateField],e[timeField],digest(e)].join("|");
+}
+function read(route,feed){
+ const k=prefix+route+":"+feed;
+ if(has(memory,k))return memory[k];
+ try{return localStorage.getItem(k)}catch{return null}
+}
+function save(route,feed,v){
+ const k=prefix+route+":"+feed;
+ try{localStorage.setItem(k,v);delete memory[k]}catch{memory[k]=v;/* session fallback if storage is unavailable */}
+}
+function unread(route){
+ return (routes[route]||[]).some(feed=>latest[feed]&&read(route,feed)!==latest[feed]);
+}
+const labels=[];
+for(const route of Object.keys(routes)){
+ for(const link of document.querySelectorAll('.portal-card[href="#'+route+'"],.top nav a[href="#'+route+'"]')){
+  const card=link.classList.contains("portal-card"),title=card?link.querySelector("h3"):link;
+  if(!title)continue;
+  const badge=document.createElement("span");badge.className=card?"research-unread-badge":"research-unread-nav-dot";badge.textContent="未讀更新";badge.hidden=true;title.append(badge);
+  labels.push({route,link,badge});
+ }
+}
+function paint(){
+ for(const {route,link,badge} of labels){
+  const value=unread(route);link.classList.toggle("research-unread",value);badge.hidden=!value;
+ }
+}
+function acknowledge(route){
+ for(const feed of routes[route]||[]){if(loaded[feed]&&loaded[feed]===latest[feed])save(route,feed,loaded[feed])}
+}
+function record(feed,payload){
+ try{
+  const v=version(feed,payload);loaded[feed]=v;latest[feed]=v;
+  if((routes[active]||[]).includes(feed))acknowledge(active);
+  paint();
+ }catch{/* do not mark an invalid or unavailable publication as read */}
+}
+function enter(route){
+ active=route;
+ // If the home-page check has found a new version since the content was loaded,
+ // reload the requested section before acknowledging it; never mark stale content as read.
+ if((routes[route]||[]).some(feed=>latest[feed]&&latest[feed]!==loaded[feed])){
+  location.reload();return;
+ }
+ acknowledge(route);paint();
+ if(route==="home"&&Date.now()-lastCheck>=30000)check();
+}
+async function check(){
+ if(checking||active!=="home"||document.hidden)return;
+ checking=true;lastCheck=Date.now();
+ try{
+  const result=await Promise.allSettled(Object.entries(files).map(async ([feed,path])=>{
+   const res=await fetch(path,{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);
+   return [feed,version(feed,await res.json())];
+  }));
+  if(active!=="home"||document.hidden)return;
+  for(const item of result){if(item.status==="fulfilled"){const [feed,v]=item.value;if(v!==null||!has(latest,feed))latest[feed]=v;}}
+  paint();
+ }finally{checking=false}
+}
+window.addEventListener("storage",e=>{if(e.key===null||e.key.startsWith(prefix))paint()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastCheck>=30000)check()});
+window.addEventListener("focus",()=>{if(Date.now()-lastCheck>=30000)check()});
+setInterval(check,120000);
+window.ResearchUnread=Object.freeze({record,enter});
+})();
+</script>
+
 <script>
 (function(){
   "use strict";
@@ -260,10 +372,11 @@ window.addEventListener("resize",draw);draw();
     hero.hidden=!isHome;routeBar.hidden=isHome;controls.hidden=route!=="overview"&&route!=="weekly-auto";
     title.textContent=labels[route];document.title=isHome?"航運股研究｜長榮 × 慧洋":labels[route]+"｜航運股研究";
     document.querySelectorAll(".top nav a").forEach(a=>{if(a.getAttribute("href")==="#"+route)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+    window.ResearchUnread?.enter(route);
     requestAnimationFrame(function(){window.scrollTo(0,0);window.dispatchEvent(new Event("resize"));if(focus&&!isHome)title.focus({preventScroll:true});});
   }
   window.addEventListener("hashchange",()=>openView(true));
   openView(false);
 })();
 </script>
-<script src="morning.js?v=20261228" defer></script><script src="weekly.js?v=readable-20261228" defer></script><script src="cross-year.js?v=20261228" defer></script><script src="freight.js?v=month-20261228" defer></script></body></html>
+<script src="morning.js?v=unread-20261228" defer></script><script src="weekly.js?v=unread-20261228" defer></script><script src="cross-year.js?v=unread-20261228" defer></script><script src="freight.js?v=unread-20261228" defer></script></body></html>
