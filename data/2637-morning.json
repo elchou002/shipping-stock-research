@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "stock_code": "2637",
+  "kind": "morning",
+  "entries": [
+    {
+      "id": "2026-11-28-archive-status",
+      "report_date": "2026-11-28",
+      "generated_at": "2026-11-28T06:00:08+08:00",
+      "as_of": null,
+      "status": "status_only",
+      "headline": "2026/11/28 晨報：資料未完成查核",
+      "summary": "原晨報已完成輸出，但當時未取得11月27日最新行情與原始資料，故僅公布查核狀態。",
+      "quality_note": "該期原始行情及市場資料未完成交叉核對，因此僅保留查核狀態；未刊登舊行情快照、未核實的運價或其他數值。",
+      "sections": [
+        {
+          "title": "資料查核",
+          "analysis": "未取得前一交易日的可驗證完整資料。待後續排程完成查核後，才刊登可公開的價量、技術、籌碼及產業研究。",
+          "rows": []
+        }
+      ],
+      "watch_items": [],
+      "sources": [],
+      "archive_note": "歷史查核紀錄補建於2026-12-28，並非新行情或補發完整晨報。"
+    }
+  ]
+}
