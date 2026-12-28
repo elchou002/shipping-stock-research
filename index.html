@@ -94,14 +94,75 @@
 /* Morning reports */
 .morning-status-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}.morning-status-item{padding:14px 16px;border:1px solid var(--line);border-radius:9px;background:#f8fafb;min-width:0}.morning-status-item strong{display:block;font-size:18px;margin:4px 0}.morning-status-item p{margin:4px 0 0}.morning-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px}.morning-toolbar label{font-size:13px;color:var(--muted)}.morning-toolbar select{max-width:100%;min-width:0}.morning-report h3{margin:10px 0 4px;font-size:23px}.morning-report h4{margin:20px 0 8px;font-size:17px}.morning-report .morning-meta{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--muted);font-size:13px}.morning-report .morning-quality{border-left:3px solid var(--accent2);padding:12px 14px;margin:16px 0;background:#fff7ed;color:#674323;border-radius:6px;overflow-wrap:anywhere}.morning-report .morning-analysis{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.morning-report .morning-sources{padding-left:20px;overflow-wrap:anywhere}.morning-report table{min-width:650px}.morning-report td{vertical-align:top;white-space:normal;overflow-wrap:anywhere}.morning-report .morning-watch{padding-left:20px}.morning-report .small{overflow-wrap:anywhere}.morning-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px}
 @media(max-width:700px){.morning-status-grid{grid-template-columns:1fr}.morning-toolbar{display:grid;grid-template-columns:1fr}.morning-toolbar select{width:100%}.morning-report h3{font-size:20px}}
+
+/* Portal navigation: one research workspace per route. */
+html{scroll-behavior:auto}
+[data-view][hidden],#page-hero[hidden],#route-bar[hidden],#shared-weekly-controls[hidden]{display:none!important}
+.top .brand{color:#fff;text-decoration:none;white-space:nowrap}
+.top nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 4px;border-bottom:2px solid transparent}
+.top nav a[aria-current="page"]{border-bottom-color:#80dbd5;color:#fff;font-weight:700}
+.top nav a:focus-visible,.portal-card:focus-visible,.route-back:focus-visible{outline:3px solid #28a8a6;outline-offset:4px}
+.portal-hero{padding:48px 0 52px;background:linear-gradient(115deg,#102b3c 0%,#174456 68%,#176e70 100%)}
+.portal-hero h1{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.04em}
+.portal-hero .hero-market{font-size:clamp(17px,2.4vw,21px);font-weight:650;color:#d7edee;margin:0 0 7px}
+.portal-hero .hero-desc{font-size:15px;max-width:540px}
+.portal-hero .stamp{white-space:normal}
+.portal-intro{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 15px}
+.portal-intro h2{margin:0;font-size:clamp(23px,3vw,29px);letter-spacing:-.025em}
+.portal-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.portal-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:170px;padding:22px 24px;border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--ink);text-decoration:none!important;box-shadow:0 3px 15px #15344508;transition:transform .16s,border-color .16s,box-shadow .16s}
+.portal-card:hover{transform:translateY(-2px);border-color:#89b6b5;box-shadow:0 8px 24px #15344515}
+.portal-card:focus-visible{outline:3px solid #0a777b}
+.portal-card h3{font-size:21px;font-weight:760;letter-spacing:-.02em;margin:0 0 8px;line-height:1.3}
+.portal-card p{font-size:14px;color:var(--muted);margin:0;line-height:1.65;max-width:42ch}
+.portal-card .portal-card-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:19px;font-size:13px;color:var(--muted)}
+.portal-card .portal-card-bottom strong{font-weight:650;color:var(--accent)}
+.portal-arrow{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#e6f1ef;color:var(--accent);font-weight:700;font-size:19px}
+.portal-card.feature{min-height:203px;padding:27px 28px}
+.portal-card.feature h3{font-size:26px}
+.portal-card.feature.primary{background:linear-gradient(135deg,#0e6870,#09555a);color:white;border-color:#0c646b}
+.portal-card.feature.primary h3{color:#fff}
+.portal-card.feature.primary p,.portal-card.feature.primary .portal-card-bottom{color:#e0f0f0}
+.portal-card.feature.primary .portal-card-bottom strong{color:#fff}
+.portal-card.feature.primary .portal-arrow{background:#ffffff22;color:white}
+.portal-card.feature.secondary{border-top:4px solid #148086;padding-top:24px}
+.portal-home-note{margin-top:4px;color:var(--muted);font-size:13px;line-height:1.7}
+.route-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 0 16px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.route-bar h1{font-size:clamp(23px,3vw,30px);margin:4px 0 0;letter-spacing:-.025em}
+.route-back{font-size:14px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.route-back:hover{border-color:#89b6b5;text-decoration:none}
+.route-section{margin-top:0}
+#shared-weekly-controls{margin:0 0 16px}
+.route-crosslink{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);background:#fff;border-radius:7px;margin:2px 0 15px;font-size:14px;font-weight:650}
+@media(max-width:900px){.portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav{gap:14px}}
+@media(max-width:620px){.portal-hero{padding:28px 0 31px}.portal-hero .stamp{border:0;border-top:1px solid #7ea1ac;padding:13px 0 0;margin-top:18px}.portal-feature-grid,.portal-grid{grid-template-columns:1fr;gap:12px}.portal-card,.portal-card.feature{padding:20px;min-height:150px}.portal-card.feature.secondary{padding-top:17px}.portal-card.feature h3{font-size:23px}.portal-card p{max-width:none}.portal-card .portal-card-bottom{margin-top:13px}.portal-intro{margin-bottom:12px}.route-bar{align-items:flex-start}.route-back{padding:8px 10px}.top nav{gap:9px}.top nav a{font-size:12px;min-height:30px}.portal-hero .hero-desc{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.portal-card{transition:none}.portal-card:hover{transform:none}}
+
 </style></head>
 <body>
-<header class="top"><div class="wrap"><div class="brand">航運股研究</div><nav aria-label="網站導覽"><a href="#morning">慧洋晨報</a><a href="#overview">行情總覽</a><a href="#weekly-auto">週線比較</a><a href="#watch">追蹤清單</a><a href="#sources">資料來源</a></nav></div></header>
-<section class="hero"><div class="wrap"><div><h1>長榮 × 慧洋</h1><p>以一致的研究口徑比較貨櫃與散裝航運，追蹤交易價格、技術趨勢、運價及籌碼訊號。</p></div><div class="stamp">共同資料截止（非即時）<strong id="auto-stamp">讀取中</strong></div></div></section>
+<header class="top"><div class="wrap"><a class="brand" href="#home">航運股研究</a><nav aria-label="網站導覽"><a href="#home">首頁</a><a href="#morning">慧洋晨報</a><a href="#overview">個股週K</a><a href="#weekly-auto">週線比較</a><a href="#freight">運價</a><a href="#watch">跨年研究</a><a href="#sources">資料來源</a></nav></div></header>
+<section class="hero portal-hero" id="page-hero"><div class="wrap"><div><h1>航運股研究</h1><p class="hero-market">長榮 2603 × 慧洋-KY 2637</p><p class="hero-desc">晨報、週K、運價與行情展望，在同一個研究入口持續追蹤。</p></div><div class="stamp">兩檔週K共同資料截止（非即時）<strong id="auto-stamp">讀取中</strong></div></div></section>
 <main class="wrap main">
-<div class="notice" role="note">每日晨報及每週研究排程完成查核後，將可公開行情與研究報告同步發布於本網站。兩種價格口徑均保留，所有資料日期與核對限制皆明示；不發布個人持股、成本及未經核對的數據。</div>
+<section id="home" data-view="home" aria-labelledby="portal-heading"><div class="portal-intro"><h2 id="portal-heading">研究專區</h2></div>
+<div class="portal-feature-grid">
+<a class="portal-card feature primary" href="#morning"><div><h3>慧洋晨報</h3><p>每日股價、技術面、法人籌碼、主要外資分點與成本帶、航運指標及產業研究。</p></div><div class="portal-card-bottom"><strong>每日 06:00・08:11</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
+<a class="portal-card feature secondary" href="#overview"><div><h3>個股行情與週K</h3><p>長榮與慧洋各自的週K圖、均線、趨勢線、突破訊號及完整易讀研究週報。</p></div><div class="portal-card-bottom"><strong>每週六 08:00</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
+</div>
+<div class="portal-grid">
+<a class="portal-card " href="#weekly-auto"><div><h3>週線趨勢比較</h3><p>兩檔共同期間的週收盤指數，切換未還原／除息調整及顯示區間。</p></div><div class="portal-card-bottom"><strong>每週更新</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
+<a class="portal-card " href="#freight"><div><h3>每日運價追蹤</h3><p>散裝與貨櫃七項指數、影響因子、一個月方向與高低點研究。</p></div><div class="portal-card-bottom"><strong>每日 22:00</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
+<a class="portal-card " href="#watch"><div><h3>跨年行情展望</h3><p>盤後追蹤、支撐壓力、均線扣抵、每週情境及研究版本。</p></div><div class="portal-card-bottom"><strong>18:00・週日 10:00</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
+<a class="portal-card " href="#trend"><div><h3>歷史趨勢分析</h3><p>匯入自己的 CSV，計算週K、日均線與扣抵。資料不離開此網頁。</p></div><div class="portal-card-bottom"><strong>CSV 工具</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
+<a class="portal-card " href="#archive-overview"><div><h3>歷史行情快照</h3><p>查看建站時保留的兩檔價量、漲跌和均線比較。</p></div><div class="portal-card-bottom"><strong>2026/12/24</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
+<a class="portal-card " href="#sources"><div><h3>資料來源</h3><p>證交所、公開資訊觀測站與研究使用的公開查詢入口。</p></div><div class="portal-card-bottom"><strong>查詢來源</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
+</div>
+<p class="portal-home-note">行情及研究資料經查核後更新，非即時交易資訊；公開網站不刊登個人持股、成本或未經核對及未取得公開授權的數據。</p>
+</section>
+<div id="route-bar" class="route-bar" hidden><div><a class="sub" href="#home">首頁</a><h1 id="route-title" tabindex="-1">研究專區</h1></div><a class="route-back" href="#home">← 返回首頁</a></div>
+<noscript><p class="notice">請啟用 JavaScript，即可進入研究專區並讀取最新公開資料。</p></noscript>
 
-<section class="section" id="morning" aria-labelledby="morning-heading">
+<section class="section route-section" id="morning" data-view="morning" aria-labelledby="morning-heading" hidden>
   <div class="sectionhead"><h2 id="morning-heading">慧洋-KY 2637 晨報</h2><span class="sub">每日 06:00 · 08:11｜台灣時間</span></div>
   <article class="card">
     <div class="morning-status-grid" id="morning-latest" aria-label="各晨報最新版本"></div>
@@ -118,15 +179,16 @@
   </article>
 </section>
 
-<section id="overview" aria-label="自動更新週報" class="section">
+<div id="shared-weekly-controls" hidden><div class="card" style="padding:15px 20px;margin-bottom:14px"><div class="controls" style="margin:0"><label for="auto-basis">價格口徑</label><select class="field" id="auto-basis"><option value="raw">未還原</option><option value="adj">現金除息調整</option></select><label for="auto-range">顯示區間</label><select class="field" id="auto-range"><option value="52">最近52週</option><option value="104">最近104週</option><option value="9999">完整歷史</option></select></div><p id="auto-status" role="status" class="small" style="margin:9px 0 0">載入週報資料中…</p></div></div>
+<section id="overview" data-view="overview" aria-label="自動更新週報" class="section route-section" hidden>
 <div class="sectionhead"><h2>最新週K與研究週報</h2><span class="sub">每週六由研究排程發布 · 非即時行情</span></div>
-<div class="card" style="padding:15px 20px;margin-bottom:14px"><div class="controls" style="margin:0"><label for="auto-basis">價格口徑</label><select class="field" id="auto-basis"><option value="raw">未還原</option><option value="adj">現金除息調整</option></select><label for="auto-range">顯示區間</label><select class="field" id="auto-range"><option value="52">最近52週</option><option value="104">最近104週</option><option value="9999">完整歷史</option></select></div><p id="auto-status" role="status" class="small" style="margin:9px 0 0">載入週報資料中…</p></div>
+
 <div class="grid auto-grid">
 <article class="card auto-card"><div class="stock"><div><h2>長榮 <span class="code">2603</span></h2><div class="sub" id="date-2603">等待資料</div></div><span class="tag">貨櫃航運</span></div><div class="price"><span id="price-2603">—</span> <span class="unit">TWD</span></div><div id="change-2603" class="delta">—</div><div id="ma-2603" class="metrics auto-ma"></div><div id="brief-2603" class="weekly-brief" aria-label="本週一句話"><span class="brief-label">本週一句話</span><h3>讀取中…</h3></div><canvas class="autochart" id="chart-2603" role="img" aria-label="2603 週K、均線及成交量"></canvas><section id="readable-2603" class="readable-report" aria-label="2603 易讀研究週報"></section><p id="quality-2603" class="quality-note">等待資料</p><details class="full-report"><summary id="report-date-2603">展開完整週報與核對明細</summary><pre class="report-body" id="report-2603">等待資料</pre></details><a href="data/2603.json" download="2603-weekly.json" class="small">下載本期週線資料（JSON）</a></article><article class="card auto-card"><div class="stock"><div><h2>慧洋-KY <span class="code">2637</span></h2><div class="sub" id="date-2637">等待資料</div></div><span class="tag">散裝航運</span></div><div class="price"><span id="price-2637">—</span> <span class="unit">TWD</span></div><div id="change-2637" class="delta">—</div><div id="ma-2637" class="metrics auto-ma"></div><div id="brief-2637" class="weekly-brief" aria-label="本週一句話"><span class="brief-label">本週一句話</span><h3>讀取中…</h3></div><canvas class="autochart" id="chart-2637" role="img" aria-label="2637 週K、均線及成交量"></canvas><section id="readable-2637" class="readable-report" aria-label="2637 易讀研究週報"></section><p id="quality-2637" class="quality-note">等待資料</p><details class="full-report"><summary id="report-date-2637">展開完整週報與核對明細</summary><pre class="report-body" id="report-2637">等待資料</pre></details><a href="data/2637.json" download="2637-weekly.json" class="small">下載本期週線資料（JSON）</a></article>
 </div>
 </section>
-<section class="section" id="weekly-auto"><div class="sectionhead"><h2>同口徑週收盤指數</h2><span class="sub">依上述價格口徑與期間同步更新</span></div><div class="card"><canvas class="autochart" id="auto-comparison" role="img" aria-label="長榮和慧洋共同期間收盤指數比較"></canvas><p id="compare-note" class="small">比較僅採兩檔共同完成週，首週收盤為 100。</p></div></section>
-<details class="card section"><summary>建站時的行情快照（2026/12/24，歷史留存）</summary><div style="padding-top:12px"><section id="archive-overview" aria-label="歷史行情總覽"><div class="grid">
+<section class="section route-section" id="weekly-auto" data-view="weekly-auto" hidden><div class="sectionhead"><h2>同口徑週收盤指數</h2><span class="sub">依上述價格口徑與期間同步更新</span></div><div class="card"><canvas class="autochart" id="auto-comparison" role="img" aria-label="長榮和慧洋共同期間收盤指數比較"></canvas><p id="compare-note" class="small">比較僅採兩檔共同完成週，首週收盤為 100。</p></div></section>
+<section class="section route-section" data-view="archive-overview" hidden><div class="sectionhead"><h2>建站時的行情快照</h2><span class="sub">2026/12/24 · 歷史留存</span></div><div><section id="archive-overview" aria-label="歷史行情總覽"><div class="grid">
 <article class="card"><div class="stock"><div><h2>長榮 <span class="code">2603</span></h2><div class="sub">Evergreen Marine</div></div><span class="tag">貨櫃航運</span></div><div class="price">256.00 <span class="unit">TWD</span></div><div class="delta down">−0.50（−0.19%）</div><div class="metrics"><div class="metric"><span>當日最高</span><strong>259.50</strong></div><div class="metric"><span>當日最低</span><strong>255.50</strong></div><div class="metric"><span>週漲跌</span><strong class="up">+1.79%</strong></div></div></article>
 <article class="card"><div class="stock"><div><h2>慧洋-KY <span class="code">2637</span></h2><div class="sub">Wisdom Marine</div></div><span class="tag">散裝航運</span></div><div class="price">88.20 <span class="unit">TWD</span></div><div class="delta up">+0.60（+0.68%）</div><div class="metrics"><div class="metric"><span>當日最高</span><strong>89.60</strong></div><div class="metric"><span>當日最低</span><strong>88.10</strong></div><div class="metric"><span>週漲跌</span><strong class="down">−0.11%</strong></div></div></article>
 </div></section>
@@ -134,11 +196,15 @@
 <div><strong>單日漲跌幅</strong><div class="barrow"><span>長榮</span><div class="bartrack"><div class="bar neg" style="width:9.5%"></div></div><strong class="down">−0.19%</strong></div><div class="barrow"><span>慧洋</span><div class="bartrack"><div class="bar pos" style="width:34%"></div></div><strong class="up">+0.68%</strong></div><div class="axis"><span>−1%</span><span>0</span><span>+1%</span></div></div>
 <div><strong>近一週漲跌幅</strong><div class="barrow"><span>長榮</span><div class="bartrack"><div class="bar pos" style="width:44.75%"></div></div><strong class="up">+1.79%</strong></div><div class="barrow"><span>慧洋</span><div class="bartrack"><div class="bar neg" style="width:2.75%"></div></div><strong class="down">−0.11%</strong></div><div class="axis"><span>−2%</span><span>0</span><span>+2%</span></div></div>
 </div><div class="card tablecard" style="margin-top:12px"><div class="scroll"><table><thead><tr><th>比較項目</th><th>長榮 2603</th><th>慧洋-KY 2637</th></tr></thead><tbody><tr><td>20 日均線（元）</td><td>256.13</td><td>89.36</td></tr><tr><td>60 日均線（元）</td><td>254.47</td><td>94.49</td></tr><tr><td>收盤相對 MA20</td><td>−0.05%</td><td>−1.30%</td></tr><tr><td>收盤相對 MA60</td><td>+0.60%</td><td>−6.66%</td></tr><tr><td>運價觀察</td><td>SCFI、主要航線運價</td><td>BDI、BPI、BSI、BHSI</td></tr></tbody></table></div><p class="small">均線為公開行情平台提供的快照，未完成原始日線逐筆稽核；相對均線差距以收盤價 ÷ 均線 − 1 計算，僅作描述性比較。</p></div></section>
-</div></details><section class="section" id="trend"><div class="sectionhead"><h2>歷史趨勢分析</h2><span class="sub">本機匯入 CSV · 不上傳資料</span></div>
+</div></section><section class="section route-section" id="trend" data-view="trend" hidden><div class="sectionhead"><h2>歷史趨勢分析</h2><span class="sub">本機匯入 CSV · 不上傳資料</span></div>
 <div class="card"><p class="small">匯入經驗證的同口徑日線資料，即可自動彙整週 OHLC、計算日均線與下個交易日扣抵值，並比較兩檔股票的共同期間收盤指數。</p><div class="controls"><label for="stock">股票</label><select class="field" id="stock"><option value="2603">長榮 2603</option><option value="2637">慧洋 2637</option></select><label for="basis">價格口徑</label><select class="field" id="basis"><option>未還原</option><option>除權息調整</option></select><label class="button" for="csv" tabindex="0">匯入 CSV</label><input type="file" id="csv" accept=".csv,text/csv" hidden><button class="button secondary" id="template" type="button">下載格式範本</button><button class="button secondary" id="clear" type="button">清除匯入</button></div><div id="status" role="status">尚未匯入歷史資料</div><canvas id="chart" aria-label="兩檔股票共同期間正規化週收盤比較圖" role="img"></canvas><div class="chartnote">共同週資料以第一個共同週的收盤價 = 100。未滿兩週時不繪製走勢。</div><div class="scroll" id="weekly"></div><details><summary>CSV 格式與計算規則</summary><p class="small">UTF-8，欄位：<span class="mono">date,open,high,low,close,volume</span>；日期 YYYY-MM-DD，價格與成交量請用無千分位數字（成交量可留空）。每檔股票依日期排列。週線以週一作起點，開盤取第一日、收盤取最後一日、最高／最低取該週極值。20 日扣抵顯示的是下一交易日將移出 MA20 的歷史收盤；新收盤未知，因此不預測均線方向。</p><p class="small">同時比較兩股票時，必須使用同一價格口徑、同一期間；無法確認除權息調整與缺漏交易日時，資料仍需人工稽核。</p></details></div></section>
-<section class="section" id="watch"><div class="sectionhead"><h2>跨年研究追蹤</h2><span class="sub">2026/12/28–2027/02/28</span></div>
+<section class="section route-section" id="watch" data-view="watch" hidden><div class="sectionhead"><h2>跨年研究追蹤</h2><span class="sub">2026/12/28–2027/02/28</span></div>
 <p class="sub">交易日 18:00 更新價量、籌碼與均線扣抵；每日 22:00 查核並分析運價、預估指數走勢；週日 10:00 更新行情展望。資料核對與 GitHub 部署完成後顯示；可回看每次研究版本。排程至 2027/02/28（台灣時間）。</p>
-<article class="card" id="freight" style="margin-bottom:16px;scroll-margin-top:15px">
+<a class="route-crosslink" href="#freight">查看每日運價追蹤 →</a>
+<div id="cross-reports" class="cross-reports" aria-label="跨年研究最新報告與歷史版本"></div>
+<details class="card"><summary>研究框架與原訂觀察期間</summary><div class="grid" style="margin-top:14px"><article class="card"><h3 style="margin:0 0 15px">觀察框架</h3><ul class="list"><li><strong>週線與箱型</strong><span>核對最近 52 週與長期週線高低點、成交量、均線及突破是否得到連續收盤確認。</span></li><li><strong>均線扣抵</strong><span>每日更新 MA20、MA60，搭配下一交易日扣抵價，而非單獨以扣抵價格判定行情。</span></li><li><strong>籌碼與流動性</strong><span>關注外資、投信連續買賣超及年末假期後成交量回升情形。</span></li></ul></article><article class="card"><h3 style="margin:0 0 15px">產業變數</h3><ul class="list"><li><strong>長榮：貨櫃運價</strong><span>SCFI、CCFI、歐美航線、航程變化、船舶供給與農曆年前出貨需求。</span></li><li><strong>慧洋：散裝市場</strong><span>BDI、BCI、BPI、BSI、BHSI、船型日租與西芒杜鐵礦的運量、船型、航程及供需效應。</span></li><li><strong>研究假設失效</strong><span>重要價位遭相反方向突破、運價趨勢反轉或公司重大訊息，皆應重新驗證假設。</span></li></ul></article></div>
+<div class="card" style="margin-top:15px"><h3 style="margin:0 0 10px">研究追蹤表</h3><div class="scroll"><table id="log"><thead><tr><th>期間</th><th>長榮觀察</th><th>慧洋觀察</th><th>佐證／更新</th></tr></thead><tbody><tr><td>12/28–01/08</td><td>年末籌碼</td><td>散裝指數</td><td>待更新</td></tr><tr><td>01/11–01/29</td><td>運價與月線</td><td>BPI／BSI</td><td>待更新</td></tr><tr><td>02/01–02/28</td><td>節假日影響</td><td>船型日租</td><td>待更新</td></tr></tbody></table></div><p class="small">日期為研究觀察區間，非預測轉折日；實際交易日依證交所行事曆。</p></div></details></section>
+<section class="section route-section" data-view="freight" hidden><div class="sectionhead"><h2>散裝及貨櫃運價研究</h2><span class="sub">2026/12/28–2027/02/28</span></div><article class="card" id="freight" style="margin-bottom:16px;scroll-margin-top:15px">
 <div class="sectionhead" style="flex-wrap:wrap"><h3 style="margin:0">每日運價追蹤</h3><span class="sub">每日 22:00（台灣時間）查核及分析</span></div>
 <p class="sub" id="freight-status" role="status">尚未完成首次運價查核。</p>
 <label for="freight-history" class="sub" id="freight-label" hidden>歷史查核日期：</label> <select id="freight-history" class="field" hidden aria-label="運價歷史查核日期"></select>
@@ -146,11 +212,8 @@
 <section class="freight-analysis" aria-labelledby="freight-analysis-title"><h4 id="freight-analysis-title">指數分析與走勢預估</h4><p id="freight-analysis-summary" class="sub">首次排程完成後，將逐項列出需求、有效運力、航程及季節性等已核實因子，並預估下一發布期、未來1–2週及滾動一個月的方向、可能高低點與日期區間。</p><div id="freight-analysis-cards" class="grid"></div><p class="sub">方向與高低點均為條件式研究預估，非實際指數。證據不足則不填數值；未確認公開重用權利時，不發布受限數據及依其衍生的數值。保留預估版本、日期與失效條件供日後驗證。</p><section class="freight-equity" aria-labelledby="freight-equity-title"><h4 id="freight-equity-title">運價對長榮與慧洋股價的影響</h4><p id="freight-equity-summary" class="sub">首次排程完成後，依貨櫃與散裝業務、合約結構、營收與獲利時滯、籌碼及其他因素，列出兩家公司的一個月條件式股價研究展望。</p><div id="freight-equity-cards" class="grid"></div></section></section>
 <p class="cross-note" id="freight-note">運價發布與台股交易日不同。七項指數每日查核；若當日無新數據，保留最近確認發布日。不將指數點數與美元日租混用。原始運價數值及歷史序列受資料授權限制，未確認公開轉載權利前僅列查核狀態、發布日、官方連結及依獨立公開證據形成的方向研究。</p>
 <p class="sub">資料使用政策：<a href="https://www.balticexchange.com/en/site-services/data-policy.html" target="_blank" rel="noopener noreferrer">Baltic Exchange</a> · <a href="https://en.sse.net.cn/eninfo/Bulletin/202608/t20260828_1478684.shtml" target="_blank" rel="noopener noreferrer">上海航運交易所</a> · <a href="https://en.sse.net.cn/eninfo/Bulletin/202611/t20261124_1480697.shtml" target="_blank" rel="noopener noreferrer">2027年貨櫃指數發布日</a></p>
-</article>
-<div id="cross-reports" class="cross-reports" aria-label="跨年研究最新報告與歷史版本"></div>
-<details class="card"><summary>研究框架與原訂觀察期間</summary><div class="grid" style="margin-top:14px"><article class="card"><h3 style="margin:0 0 15px">觀察框架</h3><ul class="list"><li><strong>週線與箱型</strong><span>核對最近 52 週與長期週線高低點、成交量、均線及突破是否得到連續收盤確認。</span></li><li><strong>均線扣抵</strong><span>每日更新 MA20、MA60，搭配下一交易日扣抵價，而非單獨以扣抵價格判定行情。</span></li><li><strong>籌碼與流動性</strong><span>關注外資、投信連續買賣超及年末假期後成交量回升情形。</span></li></ul></article><article class="card"><h3 style="margin:0 0 15px">產業變數</h3><ul class="list"><li><strong>長榮：貨櫃運價</strong><span>SCFI、CCFI、歐美航線、航程變化、船舶供給與農曆年前出貨需求。</span></li><li><strong>慧洋：散裝市場</strong><span>BDI、BCI、BPI、BSI、BHSI、船型日租與西芒杜鐵礦的運量、船型、航程及供需效應。</span></li><li><strong>研究假設失效</strong><span>重要價位遭相反方向突破、運價趨勢反轉或公司重大訊息，皆應重新驗證假設。</span></li></ul></article></div>
-<div class="card" style="margin-top:15px"><h3 style="margin:0 0 10px">研究追蹤表</h3><div class="scroll"><table id="log"><thead><tr><th>期間</th><th>長榮觀察</th><th>慧洋觀察</th><th>佐證／更新</th></tr></thead><tbody><tr><td>12/28–01/08</td><td>年末籌碼</td><td>散裝指數</td><td>待更新</td></tr><tr><td>01/11–01/29</td><td>運價與月線</td><td>BPI／BSI</td><td>待更新</td></tr><tr><td>02/01–02/28</td><td>節假日影響</td><td>船型日租</td><td>待更新</td></tr></tbody></table></div><p class="small">日期為研究觀察區間，非預測轉折日；實際交易日依證交所行事曆。</p></div></details></section>
-<section class="section" id="sources"><div class="sectionhead"><h2>資料來源</h2><span class="sub">所有資料需保留基準日期</span></div><div class="card"><div class="source-list">
+</article></section>
+<section class="section route-section" id="sources" data-view="sources" hidden><div class="sectionhead"><h2>資料來源</h2><span class="sub">所有資料需保留基準日期</span></div><div class="card"><div class="source-list">
 <a class="source" href="https://www.twse.com.tw/zh/trading/historical/stock-day.html" target="_blank" rel="noopener"><b>臺灣證券交易所</b><span>個股日成交資訊（原始資料查詢）</span></a>
 <a class="source" href="https://www.twse.com.tw/exchangeReport/BWIBBU_d?response=html" target="_blank" rel="noopener"><b>證交所估值報表</b><span>本益比、殖利率及股價淨值比</span></a>
 <a class="source" href="https://www.wantgoo.com/stock/ranking/price?industry=%5E033&market=Listed" target="_blank" rel="noopener"><b>玩股網 · 航運業行情</b><span>2026/12/24 收盤、最高、最低及週漲跌</span></a>
@@ -175,5 +238,32 @@ $("csv").addEventListener("change",async e=>{const file=e.target.files[0];if(!fi
 $("stock").addEventListener("change",render);$("clear").addEventListener("click",()=>{data["2603"]=null;data["2637"]=null;status.textContent="已清除本機匯入資料";render()});
 $("template").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob(["date,open,high,low,close,volume\n"],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="daily_ohlcv_template.csv";a.click();URL.revokeObjectURL(url)});
 window.addEventListener("resize",draw);draw();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  const labels={home:"首頁",morning:"慧洋晨報",overview:"個股行情與週K", "weekly-auto":"週線趨勢比較",freight:"每日運價追蹤",watch:"跨年行情展望",trend:"歷史趨勢分析","archive-overview":"歷史行情快照",sources:"資料來源"};
+  const views=Array.from(document.querySelectorAll("[data-view]"));
+  const routeBar=document.getElementById("route-bar"), title=document.getElementById("route-title"), hero=document.getElementById("page-hero"), controls=document.getElementById("shared-weekly-controls");
+  function routeForHash(){
+    let hash;
+    try{hash=decodeURIComponent(location.hash.slice(1));}catch{hash="home";}
+    if(!hash)return "home";
+    if(Object.prototype.hasOwnProperty.call(labels,hash))return hash;
+    const target=document.getElementById(hash), view=target&&target.closest("[data-view]");
+    return view&&Object.prototype.hasOwnProperty.call(labels,view.dataset.view)?view.dataset.view:"home";
+  }
+  function openView(focus){
+    const route=routeForHash(),isHome=route==="home";
+    for(const view of views)view.hidden=view.dataset.view!==route;
+    hero.hidden=!isHome;routeBar.hidden=isHome;controls.hidden=route!=="overview"&&route!=="weekly-auto";
+    title.textContent=labels[route];document.title=isHome?"航運股研究｜長榮 × 慧洋":labels[route]+"｜航運股研究";
+    document.querySelectorAll(".top nav a").forEach(a=>{if(a.getAttribute("href")==="#"+route)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+    requestAnimationFrame(function(){window.scrollTo(0,0);window.dispatchEvent(new Event("resize"));if(focus&&!isHome)title.focus({preventScroll:true});});
+  }
+  window.addEventListener("hashchange",()=>openView(true));
+  openView(false);
+})();
 </script>
 <script src="morning.js?v=20261228" defer></script><script src="weekly.js?v=readable-20261228" defer></script><script src="cross-year.js?v=20261228" defer></script><script src="freight.js?v=month-20261228" defer></script></body></html>
