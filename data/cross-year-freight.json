@@ -3,5 +3,582 @@
   "kind": "freight",
   "period_start": "2026-12-28",
   "period_end": "2027-02-28",
-  "entries": []
+  "entries": [
+    {
+      "id": "2026-12-28T220000+0800-backfill",
+      "date": "2026-12-28",
+      "checked_at": "2026-12-28T22:04:13+08:00",
+      "indices": [
+        {
+          "code": "BDI",
+          "as_of": "2026-12-24",
+          "status": "假期休市，無新公布值",
+          "note": "最近公布日期 2026-12-24；下一公布 2027-01-04（節後預估，依官方公告）。年末假期，下一日期仍須以發布機構為準。 資料來源：https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297。",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-28",
+            "summary": "整體散裝貨源在年末假期下仍偏弱，船型表現可能分歧。",
+            "factors": [
+              {
+                "label": "年末淡季",
+                "impact": "偏空",
+                "text": "年末假期縮短交易及訂艙活動，節前需求偏弱；不代表下一公布日必然下跌。",
+                "source_label": "Maritime Professional／Reuters",
+                "source_url": "https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297",
+                "as_of": "2026-12-24"
+              },
+              {
+                "label": "節後復工",
+                "impact": "不確定",
+                "text": "節後詢價與船舶供給可能重新分布，需等待實際成交訊號確認。",
+                "source_label": "HandyBulk 航運市場消息",
+                "source_url": "https://handybulk.com/shipping-news/",
+                "as_of": "2026-12-27"
+              }
+            ],
+            "next_release": {
+              "target_window": "2027-01-04（節後預估，依官方公告）",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "整體散裝貨源在年末假期下仍偏弱，船型表現可能分歧。"
+            },
+            "short_term": {
+              "target_window": "2026-12-29～2027-01-11",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "節後市場重新開價，觀察新貨盤、船位與需求，假期內資訊不足。"
+            },
+            "invalidation": "如節後貨量明顯回補或可用船舶收緊，偏空判斷失效。",
+            "basis_note": "僅以獨立公開供需報導與研究假設作定性判斷，不重製受限指數點數、漲跌率、租金、航線數值或量化衍生估計。",
+            "review": "下次公布後重新驗證方向及條件；未公布時沿用明確標記的舊公布日。",
+            "month_outlook": {
+              "target_window": "2026-12-28～2027-01-28",
+              "direction": "證據不足",
+              "confidence": "低",
+              "rationale": "節後供需不確定，尚無足夠可公開證據確定一月方向。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "range_note": "未估算或公開具體高低點、數值區間及日期；觀察新公布與供需因素後再評估。",
+              "method_note": "定性情境推演，非指數實績；不由未授權資料推導數值。",
+              "review": "預計 1/4 起觀察節後首批成交；日期仍待公告。"
+            }
+          }
+        },
+        {
+          "code": "BCI",
+          "as_of": "2026-12-24",
+          "status": "假期休市，無新公布值",
+          "note": "最近公布日期 2026-12-24；下一公布 2027-01-04（節後預估，依官方公告）。年末假期，下一日期仍須以發布機構為準。 資料來源：https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297。",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-28",
+            "summary": "大型船鐵礦砂、煤炭貨源與可用船位是節後關鍵，年末成交清淡使短線方向不明。",
+            "factors": [
+              {
+                "label": "年末淡季",
+                "impact": "偏空",
+                "text": "年末假期縮短交易及訂艙活動，節前需求偏弱；不代表下一公布日必然下跌。",
+                "source_label": "Maritime Professional／Reuters",
+                "source_url": "https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297",
+                "as_of": "2026-12-24"
+              },
+              {
+                "label": "大型船貨源",
+                "impact": "不確定",
+                "text": "觀察鐵礦砂、煤運詢盤與大型船位，貨量尚不足以支持量化預測。",
+                "source_label": "HandyBulk 航運市場消息",
+                "source_url": "https://handybulk.com/shipping-news/",
+                "as_of": "2026-12-27"
+              }
+            ],
+            "next_release": {
+              "target_window": "2027-01-04（節後預估，依官方公告）",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "大型船鐵礦砂、煤炭貨源與可用船位是節後關鍵，年末成交清淡使短線方向不明。"
+            },
+            "short_term": {
+              "target_window": "2026-12-29～2027-01-11",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "節後市場重新開價，觀察新貨盤、船位與需求，假期內資訊不足。"
+            },
+            "invalidation": "節後鐵礦砂船貨若集中釋出或大幅轉弱，重新判定區間方向。",
+            "basis_note": "僅以獨立公開供需報導與研究假設作定性判斷，不重製受限指數點數、漲跌率、租金、航線數值或量化衍生估計。",
+            "review": "下次公布後重新驗證方向及條件；未公布時沿用明確標記的舊公布日。",
+            "month_outlook": {
+              "target_window": "2026-12-28～2027-01-28",
+              "direction": "證據不足",
+              "confidence": "低",
+              "rationale": "節後供需不確定，尚無足夠可公開證據確定一月方向。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "range_note": "未估算或公開具體高低點、數值區間及日期；觀察新公布與供需因素後再評估。",
+              "method_note": "定性情境推演，非指數實績；不由未授權資料推導數值。",
+              "review": "預計 1/4 起觀察節後首批成交；日期仍待公告。"
+            }
+          }
+        },
+        {
+          "code": "BPI",
+          "as_of": "2026-12-24",
+          "status": "假期休市，無新公布值",
+          "note": "最近公布日期 2026-12-24；下一公布 2027-01-04（節後預估，依官方公告）。年末假期，下一日期仍須以發布機構為準。 資料來源：https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297。",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-28",
+            "summary": "Panamax 於節前詢貨偏弱情境下承壓，穀物及煤炭新貨源待節後確認。",
+            "factors": [
+              {
+                "label": "年末淡季",
+                "impact": "偏空",
+                "text": "年末假期縮短交易及訂艙活動，節前需求偏弱；不代表下一公布日必然下跌。",
+                "source_label": "Maritime Professional／Reuters",
+                "source_url": "https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297",
+                "as_of": "2026-12-24"
+              },
+              {
+                "label": "穀物與煤炭",
+                "impact": "不確定",
+                "text": "關注裝港出貨、跨區調船與新增貨盤，未確認其數量及精準價格影響。",
+                "source_label": "HandyBulk 航運市場消息",
+                "source_url": "https://handybulk.com/shipping-news/",
+                "as_of": "2026-12-27"
+              }
+            ],
+            "next_release": {
+              "target_window": "2027-01-04（節後預估，依官方公告）",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "Panamax 於節前詢貨偏弱情境下承壓，穀物及煤炭新貨源待節後確認。"
+            },
+            "short_term": {
+              "target_window": "2026-12-29～2027-01-11",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "節後市場重新開價，觀察新貨盤、船位與需求，假期內資訊不足。"
+            },
+            "invalidation": "節後 Panamax 貨盤恢復並持續吸收船位，偏空判斷失效。",
+            "basis_note": "僅以獨立公開供需報導與研究假設作定性判斷，不重製受限指數點數、漲跌率、租金、航線數值或量化衍生估計。",
+            "review": "下次公布後重新驗證方向及條件；未公布時沿用明確標記的舊公布日。",
+            "month_outlook": {
+              "target_window": "2026-12-28～2027-01-28",
+              "direction": "證據不足",
+              "confidence": "低",
+              "rationale": "節後供需不確定，尚無足夠可公開證據確定一月方向。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "range_note": "未估算或公開具體高低點、數值區間及日期；觀察新公布與供需因素後再評估。",
+              "method_note": "定性情境推演，非指數實績；不由未授權資料推導數值。",
+              "review": "預計 1/4 起觀察節後首批成交；日期仍待公告。"
+            }
+          }
+        },
+        {
+          "code": "BSI",
+          "as_of": "2026-12-24",
+          "status": "假期休市，無新公布值",
+          "note": "最近公布日期 2026-12-24；下一公布 2027-01-04（節後預估，依官方公告）。年末假期，下一日期仍須以發布機構為準。 資料來源：https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297。",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-28",
+            "summary": "Supramax 可能受年末貨源縮減與可用運力影響，待新一輪成交支持。",
+            "factors": [
+              {
+                "label": "年末淡季",
+                "impact": "偏空",
+                "text": "年末假期縮短交易及訂艙活動，節前需求偏弱；不代表下一公布日必然下跌。",
+                "source_label": "Maritime Professional／Reuters",
+                "source_url": "https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297",
+                "as_of": "2026-12-24"
+              },
+              {
+                "label": "中型船貨盤",
+                "impact": "偏空",
+                "text": "節前中型船面對貨源與船位配置壓力；區域差異仍大。",
+                "source_label": "HandyBulk 航運市場消息",
+                "source_url": "https://handybulk.com/shipping-news/",
+                "as_of": "2026-12-27"
+              }
+            ],
+            "next_release": {
+              "target_window": "2027-01-04（節後預估，依官方公告）",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "Supramax 可能受年末貨源縮減與可用運力影響，待新一輪成交支持。"
+            },
+            "short_term": {
+              "target_window": "2026-12-29～2027-01-11",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "節後市場重新開價，觀察新貨盤、船位與需求，假期內資訊不足。"
+            },
+            "invalidation": "若新貨盤連續增加並改善船位供需，重新評估。",
+            "basis_note": "僅以獨立公開供需報導與研究假設作定性判斷，不重製受限指數點數、漲跌率、租金、航線數值或量化衍生估計。",
+            "review": "下次公布後重新驗證方向及條件；未公布時沿用明確標記的舊公布日。",
+            "month_outlook": {
+              "target_window": "2026-12-28～2027-01-28",
+              "direction": "證據不足",
+              "confidence": "低",
+              "rationale": "節後供需不確定，尚無足夠可公開證據確定一月方向。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "range_note": "未估算或公開具體高低點、數值區間及日期；觀察新公布與供需因素後再評估。",
+              "method_note": "定性情境推演，非指數實績；不由未授權資料推導數值。",
+              "review": "預計 1/4 起觀察節後首批成交；日期仍待公告。"
+            }
+          }
+        },
+        {
+          "code": "BHSI",
+          "as_of": "2026-12-24",
+          "status": "假期休市，無新公布值",
+          "note": "最近公布日期 2026-12-24；下一公布 2027-01-04（節後預估，依官方公告）。年末假期，下一日期仍須以發布機構為準。 資料來源：https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297。",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-28",
+            "summary": "Handysize 區域性貨源和港口船舶供需待復工後觀察。",
+            "factors": [
+              {
+                "label": "年末淡季",
+                "impact": "偏空",
+                "text": "年末假期縮短交易及訂艙活動，節前需求偏弱；不代表下一公布日必然下跌。",
+                "source_label": "Maritime Professional／Reuters",
+                "source_url": "https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297",
+                "as_of": "2026-12-24"
+              },
+              {
+                "label": "區域小宗貨源",
+                "impact": "不確定",
+                "text": "年末市場報導顯示仍需等候節後區域成交驗證。",
+                "source_label": "27 日航運市場資訊",
+                "source_url": "https://maritimenewsbd.com/daily-international-shipping-market-intelligence-report-27-december-2026/",
+                "as_of": "2026-12-27"
+              }
+            ],
+            "next_release": {
+              "target_window": "2027-01-04（節後預估，依官方公告）",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "Handysize 區域性貨源和港口船舶供需待復工後觀察。"
+            },
+            "short_term": {
+              "target_window": "2026-12-29～2027-01-11",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "節後市場重新開價，觀察新貨盤、船位與需求，假期內資訊不足。"
+            },
+            "invalidation": "節後小宗貨源連續回升或供船明顯縮減時重新評估。",
+            "basis_note": "僅以獨立公開供需報導與研究假設作定性判斷，不重製受限指數點數、漲跌率、租金、航線數值或量化衍生估計。",
+            "review": "下次公布後重新驗證方向及條件；未公布時沿用明確標記的舊公布日。",
+            "month_outlook": {
+              "target_window": "2026-12-28～2027-01-28",
+              "direction": "證據不足",
+              "confidence": "低",
+              "rationale": "節後供需不確定，尚無足夠可公開證據確定一月方向。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "range_note": "未估算或公開具體高低點、數值區間及日期；觀察新公布與供需因素後再評估。",
+              "method_note": "定性情境推演，非指數實績；不由未授權資料推導數值。",
+              "review": "預計 1/4 起觀察節後首批成交；日期仍待公告。"
+            }
+          }
+        },
+        {
+          "code": "SCFI",
+          "as_of": "2026-12-25",
+          "status": "最近已公布；非每日發布",
+          "note": "最近公布日期 2026-12-25；下一公布 2026-12-31（交易所公告排程）。發布行事曆： https://en.sse.net.cn/eninfo/Bulletin/202611/t20261124_1480697.shtml 資料來源：https://en.sse.net.cn/indices/scfinew.jsp。",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-28",
+            "summary": "在節前出貨需求與實際艙位收縮同時成立時，即期貨櫃運價具支撐；非實際指數變化宣稱。",
+            "factors": [
+              {
+                "label": "航線運能管理",
+                "impact": "偏多",
+                "text": "航商部分取消航班，若實際可用艙位收縮且需求回升，可能支撐運價；多數航班仍有排程。",
+                "source_label": "Drewry 航班取消追蹤",
+                "source_url": "https://www.drewry.co.uk/maritime-research-opinion-browser/cancelled-sailings-tracker",
+                "as_of": "2026-12-18"
+              },
+              {
+                "label": "節前訂艙需求",
+                "impact": "不確定",
+                "text": "農曆年前出貨安排是未來一個月的重要觀察因素，是否提前出貨仍待驗證。",
+                "source_label": "Drewry 航班取消追蹤",
+                "source_url": "https://www.drewry.co.uk/maritime-research-opinion-browser/cancelled-sailings-tracker",
+                "as_of": "2026-12-18"
+              }
+            ],
+            "next_release": {
+              "target_window": "2026-12-31（交易所公告排程）",
+              "direction": "偏多",
+              "confidence": "中",
+              "rationale": "在節前出貨需求與實際艙位收縮同時成立時，即期貨櫃運價具支撐；非實際指數變化宣稱。"
+            },
+            "short_term": {
+              "target_window": "2026-12-29～2027-01-11",
+              "direction": "偏多",
+              "confidence": "中",
+              "rationale": "出貨與減班條件若持續，偏多情境可延續；須等待新資訊驗證。"
+            },
+            "invalidation": "訂艙不振、取消航班未實質縮減有效運能，或新增艙位明顯增加，偏多假設失效。",
+            "basis_note": "僅以獨立公開供需報導與研究假設作定性判斷，不重製受限指數點數、漲跌率、租金、航線數值或量化衍生估計。",
+            "review": "下次公布後重新驗證方向及條件；未公布時沿用明確標記的舊公布日。",
+            "month_outlook": {
+              "target_window": "2026-12-28～2027-01-28",
+              "direction": "偏多",
+              "confidence": "中",
+              "rationale": "條件式偏多，需以節前訂艙、航線實際有效艙位及合約傳導確認。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "range_note": "未估算或公開具體高低點、數值區間及日期；觀察新公布與供需因素後再評估。",
+              "method_note": "定性情境推演，非指數實績；不由未授權資料推導數值。",
+              "review": "12/31 與 1 月後續各次公告重新確認。"
+            }
+          }
+        },
+        {
+          "code": "CCFI",
+          "as_of": "2026-12-25",
+          "status": "最近已公布；非每日發布",
+          "note": "最近公布日期 2026-12-25；下一公布 2026-12-31（交易所公告排程）。發布行事曆： https://en.sse.net.cn/eninfo/Bulletin/202611/t20261124_1480697.shtml 資料來源：https://en.sse.net.cn/indices/ccfinew.jsp。",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-28",
+            "summary": "若即期需求持續並逐步傳至整體出口貨櫃市場，方向可偏多；合約成分使反應可能較慢。",
+            "factors": [
+              {
+                "label": "航線運能管理",
+                "impact": "偏多",
+                "text": "航商部分取消航班，若實際可用艙位收縮且需求回升，可能支撐運價；多數航班仍有排程。",
+                "source_label": "Drewry 航班取消追蹤",
+                "source_url": "https://www.drewry.co.uk/maritime-research-opinion-browser/cancelled-sailings-tracker",
+                "as_of": "2026-12-18"
+              },
+              {
+                "label": "節前訂艙需求",
+                "impact": "不確定",
+                "text": "農曆年前出貨安排是未來一個月的重要觀察因素，是否提前出貨仍待驗證。",
+                "source_label": "Drewry 航班取消追蹤",
+                "source_url": "https://www.drewry.co.uk/maritime-research-opinion-browser/cancelled-sailings-tracker",
+                "as_of": "2026-12-18"
+              }
+            ],
+            "next_release": {
+              "target_window": "2026-12-31（交易所公告排程）",
+              "direction": "偏多",
+              "confidence": "中",
+              "rationale": "若即期需求持續並逐步傳至整體出口貨櫃市場，方向可偏多；合約成分使反應可能較慢。"
+            },
+            "short_term": {
+              "target_window": "2026-12-29～2027-01-11",
+              "direction": "偏多",
+              "confidence": "中",
+              "rationale": "出貨與減班條件若持續，偏多情境可延續；須等待新資訊驗證。"
+            },
+            "invalidation": "若需求與運能假設不成立，或合約運價未跟進，調降展望。",
+            "basis_note": "僅以獨立公開供需報導與研究假設作定性判斷，不重製受限指數點數、漲跌率、租金、航線數值或量化衍生估計。",
+            "review": "下次公布後重新驗證方向及條件；未公布時沿用明確標記的舊公布日。",
+            "month_outlook": {
+              "target_window": "2026-12-28～2027-01-28",
+              "direction": "偏多",
+              "confidence": "中",
+              "rationale": "條件式偏多，需以節前訂艙、航線實際有效艙位及合約傳導確認。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認（無可靠公開區間依據）"
+              },
+              "range_note": "未估算或公開具體高低點、數值區間及日期；觀察新公布與供需因素後再評估。",
+              "method_note": "定性情境推演，非指數實績；不由未授權資料推導數值。",
+              "review": "12/31 與 1 月後續各次公告重新確認。"
+            }
+          }
+        }
+      ],
+      "analysis_summary": "12/28 運價研究：散裝遇年末休市，關注節後復工貨盤與船位；貨櫃依節前需求與實際運能調整的條件作偏多情境。這些為研究方向、不是指數本日實績。",
+      "quality_note": "原22:00報告於同日晚間補登；實際指數公布日與研究日分開。運價點數、漲跌率、未授權衍生數字一律不公開；未來一個月高低點與日期無可靠可公開依據，留缺。不將休市舊值當今日新值。",
+      "equity_summary": "長榮受貨櫃運價、艙位與需求影響；慧洋受散裝船貨供需、船型及續約影響。原 22:00 分析以 12/24 最近週收盤為基準；12/28 正式行情於盤後報告另行核對補登。方向為條件情境，不是股價保證。",
+      "equity_impact": [
+        {
+          "code": "2603",
+          "target_window": "2026-12-28～2027-01-28",
+          "direction": "偏多",
+          "confidence": "中",
+          "headline": "長榮：盤整偏多，觀察需求與艙位兩項條件",
+          "reference_close": 256,
+          "reference_date": "2026-12-24",
+          "price_band": null,
+          "price_note": "以原研究的 12/24 週收盤作參照；12/28 已正式補登於盤後。未核算一月股價高低點。",
+          "transmission": "若訂艙需求持續且有效運力收縮，運價可能支撐營收預期；現貨與長約、成本及航線組合均影響傳導。",
+          "lag": "營收／現金流反應視航次與合約重訂而定；本次無法驗證固定滯後天數。",
+          "other_factors": "匯率、油價、船舶投放、法人籌碼及整體股市風險。",
+          "scenarios": [
+            {
+              "label": "偏多",
+              "condition": "需求持續且有效艙位減少",
+              "impact": "市場營收預期可能改善，股價有機會偏強。"
+            },
+            {
+              "label": "基準",
+              "condition": "需求與運能均未明顯變化",
+              "impact": "可能維持盤整；等待股價與公布資料同步確認。"
+            },
+            {
+              "label": "偏空",
+              "condition": "出貨不振或供給增幅超過需求",
+              "impact": "運價支撐及獲利預期可能轉弱。"
+            }
+          ],
+          "invalidation": "若貨櫃供需條件未能延續，或股價與法人訊號明顯背離，撤回偏多判斷。",
+          "review": "12/31 海運公告及後續各次公布、下一交易日股價。",
+          "sources": [
+            {
+              "source_label": "Drewry 航班取消追蹤",
+              "source_url": "https://www.drewry.co.uk/maritime-research-opinion-browser/cancelled-sailings-tracker",
+              "as_of": "2026-12-18"
+            },
+            {
+              "source_label": "上海航運交易所 SCFI",
+              "source_url": "https://en.sse.net.cn/indices/scfinew.jsp",
+              "as_of": "2026-12-25"
+            },
+            {
+              "source_label": "上海航運交易所 CCFI",
+              "source_url": "https://en.sse.net.cn/indices/ccfinew.jsp",
+              "as_of": "2026-12-25"
+            }
+          ]
+        },
+        {
+          "code": "2637",
+          "target_window": "2026-12-28～2027-01-28",
+          "direction": "偏空",
+          "confidence": "低",
+          "headline": "慧洋：盤整偏弱，觀察節後中小型船貨盤",
+          "reference_close": 88.2,
+          "reference_date": "2026-12-24",
+          "price_band": null,
+          "price_note": "以原研究的 12/24 週收盤作參照；12/28 已正式補登於盤後。未核算一月股價高低點。",
+          "transmission": "Panamax、Supramax 等市場的可用船位與貨源影響新租約；公司船舶配置、長約及費率調整時間會稀釋或延後影響。",
+          "lag": "合約續約、交船及營收認列各異；尚無足夠公開資料估計固定滯後。",
+          "other_factors": "船隊結構、租約到期、匯率、營運成本及法人籌碼。",
+          "scenarios": [
+            {
+              "label": "偏多",
+              "condition": "節後穀物、煤炭或小宗貨盤改善、供船收緊",
+              "impact": "新租約與獲利預期可能回暖。"
+            },
+            {
+              "label": "基準",
+              "condition": "節後成交平穩，但需求未見持續成長",
+              "impact": "股價可能盤整，須等待後續確認。"
+            },
+            {
+              "label": "偏空",
+              "condition": "節後貨源仍疲弱且船舶供給充足",
+              "impact": "續約和獲利預期可能持續承壓。"
+            }
+          ],
+          "invalidation": "若節後中小型船貨盤持續改善且股價轉強，盤整偏弱假設失效。",
+          "review": "觀察預計 1/4 節後市場恢復、新貨盤、股價法人訊號。",
+          "sources": [
+            {
+              "source_label": "HandyBulk 航運市場消息",
+              "source_url": "https://handybulk.com/shipping-news/",
+              "as_of": "2026-12-27"
+            },
+            {
+              "source_label": "Maritime Professional／Reuters",
+              "source_url": "https://www.maritimeprofessional.com/news/baltic-index-logs-second-consecutive-425297",
+              "as_of": "2026-12-24"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
