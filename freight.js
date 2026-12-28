@@ -23,6 +23,67 @@ function formatForecast(parent,forecast,horizon){
  if(["高","中","低"].includes(forecast?.confidence)&&direction!=="證據不足")add(box,"div","信心："+forecast.confidence,"sub");
  if(forecast?.rationale)add(box,"p",forecast.rationale);
 }
+const equityCards=document.getElementById("freight-equity-cards"),equitySummary=document.getElementById("freight-equity-summary");
+const validDirections=["偏多","偏空","盤整","證據不足"];
+function validBand(b){return b&&typeof b.min==="number"&&typeof b.max==="number"&&Number.isFinite(b.min)&&Number.isFinite(b.max)&&b.min<=b.max}
+function fmtNum(n){return n.toLocaleString("zh-TW",{maximumFractionDigits:2})}
+function fmtBand(b,unit){return validBand(b)?fmtNum(b.min)+(b.min===b.max?"":"–"+fmtNum(b.max))+" "+unit:"未確認"}
+function renderMonth(parent,m){
+ const box=e("section",null,"freight-month");parent.append(box);
+ const top=e("div",null,"freight-month-head");box.append(top);add(top,"div","未來一個月｜條件式預估","sub");
+ const dir=validDirections.includes(m?.direction)?m.direction:"證據不足";add(top,"strong",dir,directionClass(dir));
+ add(box,"div",m?.target_window||"尚無本期預估區間","sub");
+ if(m?.confidence&&dir!=="證據不足")add(box,"div","信心："+m.confidence,"sub");
+ const allowed=m?.public_range_authorized===true&&typeof m?.range_basis_url==="string"&&/^https:\/\//.test(m.range_basis_url);
+ const grid=e("div",null,"freight-range-grid");box.append(grid);
+ for(const [label,key] of [["預估低點","low"],["預估高點","high"]]){
+  const cell=e("div",null,"freight-range-cell");grid.append(cell);add(cell,"div",label,"sub");
+  const data=m?.[key];
+  add(cell,"strong",allowed?fmtBand(data?.band,"點"):"未確認／未公布");
+  if(data?.time_window)add(cell,"div","觀察區間："+data.time_window,"sub");
+ }
+ if(allowed){const line=add(box,"div","數值估計所用公開依據","sub");safeSource(line,{source_label:m.range_basis_label||"可重用資料與方法",source_url:m.range_basis_url});}
+ if(m?.rationale)add(box,"p",m.rationale);
+ if(m?.range_note)add(box,"p",m.range_note,"sub");
+ if(m?.method_note)add(box,"p","方法："+m.method_note,"sub");
+ if(m?.review)add(box,"p","一個月預估檢討："+m.review,"sub");
+}
+function renderEquity(entry){
+ if(!equityCards||!equitySummary)return;equityCards.replaceChildren();
+ const impacts=Array.isArray(entry.equity_impact)?entry.equity_impact:[];
+ equitySummary.textContent=entry.equity_summary||(impacts.length?"運價變化與股價關聯取決於公司營運曝險、其他市場變數及時間差。":"此期尚無個股影響研究。");
+ if(!impacts.length)return;
+ for(const [code,name] of [["2603","長榮 2603"],["2637","慧洋-KY 2637"]]){
+  const item=impacts.find(x=>x&&x.code===code);
+  const card=e("article",null,"freight-analysis-card freight-equity-card");equityCards.append(card);
+  add(card,"h5",name);
+  add(card,"div","研究期間："+(item?.target_window||"未確認"),"sub");
+  const dir=validDirections.includes(item?.direction)?item.direction:"證據不足";
+  add(card,"p",dir,directionClass(dir)+" freight-summary");
+  if(item?.headline)add(card,"p",item.headline,"freight-summary");
+  const dl=e("dl");card.append(dl);
+  const metric=(label,value)=>{const box=e("div");dl.append(box);add(box,"dt",label);add(box,"dd",value)};
+  const reference=item?.reference_close;
+  metric("股價參考基準",typeof reference==="number"&&Number.isFinite(reference)?fmtNum(reference)+" 元（"+(item.reference_date||"日期未確認")+"）":"未確認");
+  metric("條件式股價區間",fmtBand(item?.price_band,"元"));
+  metric("估計傳導時滯",item?.lag||"未確認");
+  metric("整體信心",item?.confidence||"未確認");
+  if(item?.transmission)add(card,"p","運價傳導："+item.transmission);
+  if(item?.other_factors)add(card,"p","其他影響："+item.other_factors);
+  if(item?.price_note)add(card,"p",item.price_note,"sub");
+  if(Array.isArray(item?.scenarios)&&item.scenarios.length){
+   const ul=e("ul",null,"freight-factors");card.append(ul);
+   for(const s of item.scenarios.slice(0,3)){if(!s?.label)continue;const li=e("li");ul.append(li);add(li,"strong",s.label+"：");add(li,"div",(s.condition||"")+" → "+(s.impact||"未確認"))}
+  }
+  if(item?.invalidation)add(card,"p","失效條件："+item.invalidation,"cross-note");
+  if(item?.review)add(card,"p","前期檢討："+item.review,"sub");
+  if(Array.isArray(item?.sources)&&item.sources.length){
+   const details=e("details");card.append(details);add(details,"summary","證據來源與日期");
+   const ul=e("ul",null,"freight-factors");details.append(ul);
+   for(const s of item.sources){if(!s?.source_label||!s?.source_url)continue;const li=e("li");ul.append(li);add(li,"span",s.as_of||"資料日未確認");safeSource(li,s)}
+  }
+ }
+}
 function renderAnalysis(entry){
  if(!analysisCards||!analysisSummary)return;
  analysisCards.replaceChildren();
@@ -39,6 +100,7 @@ function renderAnalysis(entry){
   const forecasts=e("div",null,"freight-forecast-grid");card.append(forecasts);
   formatForecast(forecasts,a?.next_release,"下一發布期");
   formatForecast(forecasts,a?.short_term,"未來 1–2 週");
+  renderMonth(card,a?.month_outlook);
   if(Array.isArray(a?.factors)&&a.factors.length){
    const list=e("ul",null,"freight-factors");card.append(list);
    for(const f of a.factors.slice(0,4)){
@@ -71,6 +133,7 @@ function render(entry){
  }
  note.textContent=disclaimer+(entry.quality_note?" 本次："+entry.quality_note:"");
  renderAnalysis(entry);
+ renderEquity(entry);
 }
 fetch("data/cross-year-freight.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(json=>{
  if(json.schema_version!==1||json.kind!=="freight"||!Array.isArray(json.entries))throw Error("Invalid archive");
