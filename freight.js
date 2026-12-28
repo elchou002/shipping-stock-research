@@ -4,6 +4,56 @@ const table=document.getElementById("freight"),status=document.getElementById("f
 if(!table||!status||!note||!select)return;
 const disclaimer=note.textContent;
 const codes=["BDI","BCI","BPI","BSI","BHSI","SCFI","CCFI"];
+const analysisCards=document.getElementById("freight-analysis-cards"),analysisSummary=document.getElementById("freight-analysis-summary");
+function e(tag,text,cls){const x=document.createElement(tag);if(text!==undefined&&text!==null)x.textContent=String(text);if(cls)x.className=cls;return x}
+function add(parent,tag,text,cls){const child=e(tag,text,cls);parent.append(child);return child}
+function safeSource(parent,factor){
+ if(!factor||!factor.source_url||!factor.source_label)return;
+ try{const url=new URL(factor.source_url);if(!["https:","http:"].includes(url.protocol))return;
+ const link=e("a",factor.source_label);link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";parent.append(document.createTextNode(" · "),link)}catch{}
+}
+function directionClass(direction){return direction==="偏多"?"freight-up":direction==="偏空"?"freight-down":"freight-flat"}
+function formatForecast(parent,forecast,horizon){
+ const box=e("div",null,"freight-forecast-box");parent.append(box);
+ add(box,"div",horizon,"sub");
+ const valid=["偏多","偏空","盤整","證據不足"];
+ const direction=valid.includes(forecast?.direction)?forecast.direction:"證據不足";
+ add(box,"strong",direction,directionClass(direction));
+ if(forecast?.target_window)add(box,"div",forecast.target_window,"sub");
+ if(["高","中","低"].includes(forecast?.confidence)&&direction!=="證據不足")add(box,"div","信心："+forecast.confidence,"sub");
+ if(forecast?.rationale)add(box,"p",forecast.rationale);
+}
+function renderAnalysis(entry){
+ if(!analysisCards||!analysisSummary)return;
+ analysisCards.replaceChildren();
+ const available=(entry.indices||[]).some(x=>x&&x.analysis&&typeof x.analysis==="object");
+ analysisSummary.textContent=entry.analysis_summary||(available?"本次分析以已核實的獨立公開市場資訊為基礎。":"此歷史紀錄尚未附方向分析。");
+ if(!available)return;
+ for(const code of codes){
+  const datum=(entry.indices||[]).find(x=>x&&x.code===code);
+  const a=datum?.analysis;
+  const card=e("article",null,"freight-analysis-card");analysisCards.append(card);
+  add(card,"h5",code);
+  add(card,"div","基準日："+(a?.as_of||entry.date||"未確認")+" ｜ 指數發布日："+(datum?.as_of||"未確認"),"sub");
+  add(card,"p",a?.summary||"本期證據不足／未完成分析。");
+  const forecasts=e("div",null,"freight-forecast-grid");card.append(forecasts);
+  formatForecast(forecasts,a?.next_release,"下一發布期");
+  formatForecast(forecasts,a?.short_term,"未來 1–2 週");
+  if(Array.isArray(a?.factors)&&a.factors.length){
+   const list=e("ul",null,"freight-factors");card.append(list);
+   for(const f of a.factors.slice(0,4)){
+    if(!f?.label||!f?.text)continue;
+    const li=e("li");list.append(li);
+    add(li,"strong",f.label+"："+(f.impact||"影響未確認"),directionClass(f.impact));
+    add(li,"div",f.text);
+    const source=add(li,"div",f.as_of?"資料日："+f.as_of:"資料日未確認","sub");safeSource(source,f);
+   }
+  }
+  if(a?.invalidation)add(card,"p","失效條件："+a.invalidation,"cross-note");
+  if(a?.basis_note)add(card,"p",a.basis_note,"sub");
+  if(a?.review)add(card,"p","前期檢討："+a.review,"sub");
+ }
+}
 function render(entry){
  if(!entry)return;
  status.textContent="查核時間："+entry.checked_at+"（台灣時間）";
@@ -20,6 +70,7 @@ function render(entry){
   }
  }
  note.textContent=disclaimer+(entry.quality_note?" 本次："+entry.quality_note:"");
+ renderAnalysis(entry);
 }
 fetch("data/cross-year-freight.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(json=>{
  if(json.schema_version!==1||json.kind!=="freight"||!Array.isArray(json.entries))throw Error("Invalid archive");
