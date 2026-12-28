@@ -35,13 +35,49 @@ function comparison(cv,adj,n){
  let min=Math.min(100,...aa,...bb),max=Math.max(100,...aa,...bb); const pad=Math.max(1,(max-min)*.08);min-=pad;max+=pad;const x=i=>L+i*(w-L-R)/(pairs.length-1),y=v=>T+(max-v)*(h-T-B)/(max-min);
  axis(c,L,R,T,B,w,h,min,max,v=>f(v,0));line(c,aa.map((v,i)=>[x(i),y(v)]),"#087c80");line(c,bb.map((v,i)=>[x(i),y(v)]),"#b35e21");c.font="12px system-ui";c.textAlign="left";c.fillStyle="#087c80";c.fillText("長榮 "+f(aa.at(-1)),L,18);c.fillStyle="#b35e21";c.fillText("慧洋 "+f(bb.at(-1)),L+115,18);c.fillStyle="#597080";c.font="11px system-ui";c.fillText(pairs[0][1],L,h-10);c.textAlign="right";c.fillText(pairs.at(-1)[2],w-R,h-10);$("compare-note").textContent="共同期間 "+pairs[0][1]+" 至 "+pairs.at(-1)[2]+"，共 "+pairs.length+" 週；首週收盤 = 100。非總報酬。";
 }
+
+function renderReadable(d,code,adj){
+ const root=$("readable-"+code),brief=$("brief-"+code);if(!root||!brief)return;
+ const last=d.rows.at(-1),previous=d.rows.at(-2),i=adj?8:3;
+ const close=last[i+3],change=100*(close/previous[i+3]-1);
+ const prior=d.rows.slice(-6,-1),mean=prior.length===5?prior.reduce((s,r)=>s+r[7],0)/5:0;
+ const ratio=mean>0?last[7]/mean:null;
+ const s=d.readable_report;
+ const valid=s&&typeof s.headline==="string"&&Array.isArray(s.highlights)&&s.highlights.every(p=>typeof p.label==="string"&&typeof p.text==="string")&&Array.isArray(s.levels)&&s.levels.every(p=>typeof p.label==="string"&&typeof p.value==="string"&&typeof p.note==="string")&&Array.isArray(s.watch_items)&&s.watch_items.every(p=>typeof p==="string")&&typeof s.note==="string";
+ brief.replaceChildren(el("span","本週一句話","brief-label"),el("h3",valid?s.headline:(change>0?"週收較前週上漲":change<0?"週收較前週下跌":"週收與前週持平")));
+ const title=el("div",undefined,"readable-head");title.append(el("h3","研究週報｜易讀版"),el("span",d.report_date,"sub"));
+ const facts=el("div",undefined,"weekly-facts");
+ for(const [label,value] of [["週最高（元）",f(last[i+1])],["週最低（元）",f(last[i+2])],["週成交量（張）",f(last[7]/1000,3)],["量比（前5週）",ratio===null?"—":f(ratio,3)+" 倍"]]){
+  const item=el("div",undefined,"weekly-fact");item.append(el("span",label),el("strong",value));facts.append(item);
+ }
+ const marketNote=el("p","本週 "+last[12]+" 個交易日；價量用目前圖表口徑，量比按完整週總量計算。","small readable-foot");
+ const hi=el("div",undefined,"readable-section");hi.append(el("h4","本週關鍵訊號"));
+ const list=el("ul",undefined,"signal-list");
+ const highlights=valid?s.highlights:[{label:"價量",text:"週收 "+f(close)+" 元，較前週 "+(change>=0?"+":"")+f(change)+"%；其餘技術訊號請參閱原始研究週報。"}];
+ highlights.forEach(p=>{const li=el("li");li.append(el("strong",p.label),el("span",p.text));list.append(li)});hi.append(list);
+ const blocks=[title,facts,marketNote,hi];
+ if(valid&&s.levels.length){
+  const sec=el("div",undefined,"readable-section");sec.append(el("h4","關鍵價位（研究參考）"));
+  const dl=el("div",undefined,"level-list");
+  s.levels.forEach(p=>{const row=el("div",undefined,"level-row"),label=el("div",undefined,"level-description");label.append(el("strong",p.label),el("span",p.note));row.append(label,el("strong",p.value,"level-value"));dl.append(row)});
+  sec.append(dl);blocks.push(sec);
+ }
+ if(valid&&s.watch_items.length){
+  const sec=el("div",undefined,"readable-section");sec.append(el("h4","下週觀察重點"));
+  const list=el("ul",undefined,"watch-list");
+  s.watch_items.forEach(p=>list.append(el("li",p)));sec.append(list);blocks.push(sec)
+ }
+ if(valid&&s.note)blocks.push(el("p",s.note,"small readable-foot"));
+ root.replaceChildren(...blocks)
+}
+
 function render(){
  const adj=$("auto-basis").value==="adj",n=Number($("auto-range").value);
  codes.forEach(code=>{const d=feeds[code];if(!d)return;const r=d.rows.at(-1),prev=d.rows.at(-2),i=adj?11:6,change=100*(r[i]/prev[i]-1);
  $("price-"+code).textContent=f(r[i]);$("change-"+code).textContent=(change>=0?"+":"")+f(change)+"% · "+d.as_of+" 週收盤";$("change-"+code).className="delta "+(change>=0?"up":"down");
  $("quality-"+code).textContent=d.quality_note;$("date-"+code).textContent=d.as_of+" · "+d.weekly_count+" 週 / "+d.daily_count+" 日";
  const closes=d.rows.map(row=>row[i]);$("ma-"+code).replaceChildren(...[5,10,20].map(n=>{const div=el("div");div.append(el("span","MA"+n+" 週"),el("strong",avg(closes,closes.length-1,n)===null?"—":f(avg(closes,closes.length-1,n))));return div}));
- $("report-"+code).textContent=d.report;$("report-date-"+code).textContent="研究週報 · "+d.report_date; candle(d,$("chart-"+code),adj,n)
+ $("report-"+code).textContent=d.report;$("report-date-"+code).textContent="展開完整週報與核對明細 · "+d.report_date; renderReadable(d,code,adj); candle(d,$("chart-"+code),adj,n)
  });comparison($("auto-comparison"),adj,n)
 }
 async function load(){
