@@ -66,12 +66,13 @@ async function loadReport(c){
     const payload=await resp.json();
     if(payload.schema_version!==1||payload.kind!==c.kind||!Array.isArray(payload.entries))throw Error("資料格式不符");
     const items=payload.entries.filter(e=>e&&e.id&&e.date&&e.generated_at&&Array.isArray(e.stocks)&&e.date>="2026-12-28"&&e.date<="2027-02-28").sort((a,b)=>b.date.localeCompare(a.date)||b.generated_at.localeCompare(a.generated_at));
-    if(!items.length){status.textContent=c.placeholder;return}
+    if(!items.length){status.textContent=c.placeholder;window.ResearchUnread?.record(c.kind,payload);return}
     status.textContent="已保存 "+items.length+" 個研究版本；預設顯示最新一期。";
     for(let i=0;i<items.length;i++){const option=node("option",(i===0?"最新 · ":"")+items[i].date+" | "+items[i].generated_at);option.value=String(i);selector.append(option)}
     selector.hidden=false;
     selector.addEventListener("change",()=>renderEntry(report,items[Number(selector.value)]));
     renderEntry(report,items[0]);
+    window.ResearchUnread?.record(c.kind,payload);
   }catch(err){status.textContent="暫時無法讀取研究資料。請稍後重新整理；不以舊資料冒充最新。";console.error(c.kind,err)}
 }
 for(const item of config)loadReport(item);
