@@ -138,8 +138,9 @@ function render(entry){
 fetch("data/cross-year-freight.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("HTTP "+r.status);return r.json()}).then(json=>{
  if(json.schema_version!==1||json.kind!=="freight"||!Array.isArray(json.entries))throw Error("Invalid archive");
  const entries=json.entries.filter(e=>e&&typeof e.date==="string"&&typeof e.checked_at==="string"&&Array.isArray(e.indices)&&e.date>="2026-12-28"&&e.date<="2027-02-28").sort((a,b)=>b.date.localeCompare(a.date)||b.checked_at.localeCompare(a.checked_at));
- if(!entries.length)return;
+ if(!entries.length){window.ResearchUnread?.record("freight",json);return}
  for(let i=0;i<entries.length;i++){const opt=document.createElement("option");opt.value=String(i);opt.textContent=(i===0?"最新 · ":"")+entries[i].date+" | "+entries[i].checked_at;select.append(opt)}
  select.hidden=false;label.hidden=false;select.addEventListener("change",()=>render(entries[Number(select.value)]));render(entries[0]);
+ window.ResearchUnread?.record("freight",json);
 }).catch(()=>{status.textContent="暫時無法讀取查核紀錄；請使用下方官方來源查詢。"});
 })();
