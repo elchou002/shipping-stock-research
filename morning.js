@@ -24,7 +24,7 @@
     const d=await r.json();
     if(d.schema_version!==1||d.stock_code!=="2637"||d.kind!==kind||!Array.isArray(d.entries))throw Error("JSON schema");
     if(d.entries.some(e=>!e||typeof e.id!=="string"||!dateOk(e.report_date)||!Number.isFinite(Date.parse(e.generated_at))||!Object.hasOwn(statusText,e.status)))throw Error("invalid report");
-    return d.entries.map(e=>({...e,kind,key:kind+":"+e.id}));
+    return {payload:d,items:d.entries.map(e=>({...e,kind,key:kind+":"+e.id}))};
   }
   function sorted(items){return items.slice().sort((a,b)=>b.report_date.localeCompare(a.report_date)||Date.parse(b.generated_at)-Date.parse(a.generated_at)||a.kind.localeCompare(b.kind));}
   function renderStatus(){
@@ -86,7 +86,8 @@
   $("morning-kind").addEventListener("change",changeFilter);
   $("morning-history").addEventListener("change",()=>renderReport(entries.find(e=>e.key===$("morning-history").value)));
   Promise.allSettled(Object.keys(files).map(get)).then(results=>{
-    entries=sorted(results.flatMap((r,i)=>{if(r.status==="fulfilled")return r.value;errors.push(Object.keys(files)[i]);return [];}));
+    entries=sorted(results.flatMap((r,i)=>{if(r.status==="fulfilled")return r.value.items;errors.push(Object.keys(files)[i]);return [];}));
     renderStatus();changeFilter();
+    results.forEach((r,i)=>{if(r.status==="fulfilled")window.ResearchUnread?.record(Object.keys(files)[i],r.value.payload)});
   });
 })();
