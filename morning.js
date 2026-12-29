@@ -3,7 +3,7 @@
   const root=document.getElementById("morning");
   if(!root) return;
   const $=id=>document.getElementById(id);
-  const title={morning:"06:00 晨報",morning_update:"08:11 資料更新與晨報"};
+  const title={morning:"05:00 晨報",morning_update:"05:30 資料更新與晨報"};
   const files={morning:"data/2637-morning.json",morning_update:"data/2637-morning-update.json"};
   const statusText={verified:"已查核",partial:"部分查核",status_only:"僅查核狀態"};
   const el=(tag,value,cls)=>{
