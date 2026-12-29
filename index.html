@@ -157,7 +157,7 @@ html{scroll-behavior:auto}
 <main class="wrap main">
 <section id="home" data-view="home" aria-labelledby="portal-heading"><div class="portal-intro"><h2 id="portal-heading">研究專區</h2><p class="portal-unread-hint">紅色標題表示有未讀更新，進入專區即恢復原色。</p></div>
 <div class="portal-feature-grid">
-<a class="portal-card feature primary" href="#morning"><div><h3>慧洋晨報</h3><p>每日股價、技術面、法人籌碼、主要外資分點與成本帶、航運指標及產業研究。</p></div><div class="portal-card-bottom"><strong>每日 06:00・08:11</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
+<a class="portal-card feature primary" href="#morning"><div><h3>慧洋晨報</h3><p>每日股價、技術面、法人籌碼、主要外資分點與成本帶、航運指標及產業研究。</p></div><div class="portal-card-bottom"><strong>每日 05:00・05:30</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
 <a class="portal-card feature secondary" href="#overview"><div><h3>個股行情與週K</h3><p>長榮與慧洋各自的週K圖、均線、趨勢線、突破訊號及完整易讀研究週報。</p></div><div class="portal-card-bottom"><strong>每週六 08:00</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
 </div>
 <div class="portal-grid">
@@ -174,18 +174,18 @@ html{scroll-behavior:auto}
 <noscript><p class="notice">請啟用 JavaScript，即可進入研究專區並讀取最新公開資料。</p></noscript>
 
 <section class="section route-section" id="morning" data-view="morning" aria-labelledby="morning-heading" hidden>
-  <div class="sectionhead"><h2 id="morning-heading">慧洋-KY 2637 晨報</h2><span class="sub">每日 06:00 · 08:11｜台灣時間</span></div>
+  <div class="sectionhead"><h2 id="morning-heading">慧洋-KY 2637 晨報</h2><span class="sub">每日 05:00 · 05:30｜台灣時間</span></div>
   <article class="card">
     <div class="morning-status-grid" id="morning-latest" aria-label="各晨報最新版本"></div>
     <p id="morning-status" class="sub" role="status" aria-live="polite">正在載入晨報及歷史紀錄…</p>
     <div class="morning-toolbar">
       <label for="morning-kind">報告類型</label>
-      <select id="morning-kind" class="field"><option value="all">全部晨報</option><option value="morning">06:00 晨報</option><option value="morning_update">08:11 資料更新與晨報</option></select>
+      <select id="morning-kind" class="field"><option value="all">全部晨報</option><option value="morning">05:00 晨報</option><option value="morning_update">05:30 資料更新與晨報</option></select>
       <label for="morning-history">報告日期與版本</label>
       <select id="morning-history" class="field" aria-label="報告日期與版本" disabled><option>尚無報告</option></select>
     </div>
     <div class="morning-report" id="morning-report" aria-live="polite"><p class="sub">尚未載入報告。</p></div>
-    <div class="morning-links"><a class="small" href="data/2637-morning.json" download>下載 06:00 晨報歷史（JSON）</a><a class="small" href="data/2637-morning-update.json" download>下載 08:11 晨報歷史（JSON）</a></div>
+    <div class="morning-links"><a class="small" href="data/2637-morning.json" download>下載 05:00 晨報歷史（JSON）</a><a class="small" href="data/2637-morning-update.json" download>下載 05:30 晨報歷史（JSON）</a></div>
     <p class="small">網站刊登已查核且允許公開重用的研究資料。缺漏或未取得授權者列明限制，不以歷史快照冒充最新行情；券商分點模型不等於實際法人持倉，行情研究不構成買賣建議。</p>
   </article>
 </section>
@@ -379,4 +379,4 @@ window.ResearchUnread=Object.freeze({record,enter});
   openView(false);
 })();
 </script>
-<script src="morning.js?v=unread-20261228" defer></script><script src="weekly.js?v=unread-20261228" defer></script><script src="cross-year.js?v=unread-20261228" defer></script><script src="freight.js?v=unread-20261228" defer></script></body></html>
+<script src="morning.js?v=morning-times-20261230" defer></script><script src="weekly.js?v=unread-20261228" defer></script><script src="cross-year.js?v=unread-20261228" defer></script><script src="freight.js?v=unread-20261228" defer></script></body></html>
