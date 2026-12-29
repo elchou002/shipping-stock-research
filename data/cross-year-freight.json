@@ -579,6 +579,619 @@
           ]
         }
       ]
+    },
+    {
+      "id": "2026-12-29T220258+0800",
+      "date": "2026-12-29",
+      "checked_at": "2026-12-29T22:02:58+08:00",
+      "indices": [
+        {
+          "code": "BDI",
+          "as_of": "2026-12-24",
+          "status": "未有新發布",
+          "note": "最後確認發布日如上；年末停刊至1/3，預計1/4恢復。官方：https://www.balticexchange.com/en/data-services/market-information0/holidays---non-publications.html",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-29",
+            "summary": "礦砂需求偏弱與穀物支撐相抵",
+            "factors": [
+              {
+                "label": "鐵礦庫存",
+                "impact": "偏空",
+                "text": "港口庫存增加、提貨放緩，削弱新增進口船貨需求。",
+                "as_of": "2026-12-25",
+                "source_label": "SMM 12/28",
+                "source_url": "https://news.metal.com/newscontent/XKQHKAOHMOYJN6IPCO5HC4BB52LSXJM45F2IY6A-smm-iron-ore-the-average-profit-of-imported-iron-ore-expanded-from-018-yuanmt-to-129-yuanmt"
+              },
+              {
+                "label": "巴西穀物",
+                "impact": "偏多",
+                "text": "ANEC預估12月玉米及豆粕出口較去年同期增加，可能吸收船位；非實際結算。",
+                "as_of": "2026-12-23",
+                "source_label": "Portal do Agronegócio / ANEC",
+                "source_url": "https://www.portaldoagronegocio.com.br/agricultura/soja/noticias/exportacoes-de-soja-podem-bater-recorde-de-113-79-milhoes-de-toneladas-em-2026-projeta-anec"
+              },
+              {
+                "label": "煤炭供需",
+                "impact": "不確定",
+                "text": "冬季補庫與國內產量下降提供進口誘因，但港口庫存回升及政策增供可能抵銷。",
+                "as_of": "2026-12-29",
+                "source_label": "Sxcoal",
+                "source_url": "https://en.sxcoal.com/news/detail/2137490938107875330"
+              }
+            ],
+            "next_release": {
+              "target_window": "2027-01-04（預計）",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "礦砂需求偏弱與穀物支撐相抵；假期及最新實際成交資料不足。"
+            },
+            "short_term": {
+              "target_window": "2026-12-30～2027-01-12",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "礦砂需求偏弱與穀物支撐相抵；假期及最新實際成交資料不足。"
+            },
+            "invalidation": "節後礦砂提貨及新增貨盤同步回升",
+            "basis_note": "獨立公開供需因子定性推論，非指數實績；無公開數值授權。",
+            "review": "前期預估尚未到期；本期依新增礦砂、煤炭及區域貨盤證據更新。",
+            "month_outlook": {
+              "target_window": "2026-12-29～2027-01-29",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "礦砂需求偏弱與穀物支撐相抵；假期及最新實際成交資料不足。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "range_note": "無已驗證公開量化授權及可靠月極值基準。",
+              "method_note": "定性情境，未做量化回測。失效條件：節後礦砂提貨及新增貨盤同步回升",
+              "review": "前期一月預估尚未到期。"
+            }
+          }
+        },
+        {
+          "code": "BCI",
+          "as_of": "2026-12-24",
+          "status": "未有新發布",
+          "note": "最後確認發布日如上；年末停刊至1/3，預計1/4恢復。官方：https://www.balticexchange.com/en/data-services/market-information0/holidays---non-publications.html",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-29",
+            "summary": "庫存壓力主導，補庫可能緩和；西芒杜新增貨量未核實",
+            "factors": [
+              {
+                "label": "鐵礦庫存",
+                "impact": "偏空",
+                "text": "港口庫存增加、提貨放緩，削弱新增進口船貨需求。",
+                "as_of": "2026-12-25",
+                "source_label": "SMM 12/28",
+                "source_url": "https://news.metal.com/newscontent/XKQHKAOHMOYJN6IPCO5HC4BB52LSXJM45F2IY6A-smm-iron-ore-the-average-profit-of-imported-iron-ore-expanded-from-018-yuanmt-to-129-yuanmt"
+              },
+              {
+                "label": "節前補庫",
+                "impact": "偏多",
+                "text": "鋼廠仍有低量補庫，若擴大可增加船貨需求，但目前速度慢。",
+                "as_of": "2026-12-28",
+                "source_label": "SMM",
+                "source_url": "https://news.metal.com/newscontent/XKQHKAOHMOYJN6IPCO5HC4BB52LSXJM45F2IY6A-smm-iron-ore-the-average-profit-of-imported-iron-ore-expanded-from-018-yuanmt-to-129-yuanmt"
+              }
+            ],
+            "next_release": {
+              "target_window": "2027-01-04（預計）",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "庫存壓力主導，補庫可能緩和；西芒杜新增貨量未核實；假期及最新實際成交資料不足。"
+            },
+            "short_term": {
+              "target_window": "2026-12-30～2027-01-12",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "庫存壓力主導，補庫可能緩和；西芒杜新增貨量未核實；假期及最新實際成交資料不足。"
+            },
+            "invalidation": "港口庫存持續下降且鋼廠提貨回升",
+            "basis_note": "獨立公開供需因子定性推論，非指數實績；無公開數值授權。",
+            "review": "前期預估尚未到期；本期依新增礦砂、煤炭及區域貨盤證據更新。",
+            "month_outlook": {
+              "target_window": "2026-12-29～2027-01-29",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "庫存壓力主導，補庫可能緩和；西芒杜新增貨量未核實；假期及最新實際成交資料不足。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "range_note": "無已驗證公開量化授權及可靠月極值基準。",
+              "method_note": "定性情境，未做量化回測。失效條件：港口庫存持續下降且鋼廠提貨回升",
+              "review": "前期一月預估尚未到期。"
+            }
+          }
+        },
+        {
+          "code": "BPI",
+          "as_of": "2026-12-24",
+          "status": "未有新發布",
+          "note": "最後確認發布日如上；年末停刊至1/3，預計1/4恢復。官方：https://www.balticexchange.com/en/data-services/market-information0/holidays---non-publications.html",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-29",
+            "summary": "巴西穀物支撐與煤炭不確定性相抵",
+            "factors": [
+              {
+                "label": "巴西穀物",
+                "impact": "偏多",
+                "text": "ANEC預估12月玉米及豆粕出口較去年同期增加，可能吸收船位；非實際結算。",
+                "as_of": "2026-12-23",
+                "source_label": "Portal do Agronegócio / ANEC",
+                "source_url": "https://www.portaldoagronegocio.com.br/agricultura/soja/noticias/exportacoes-de-soja-podem-bater-recorde-de-113-79-milhoes-de-toneladas-em-2026-projeta-anec"
+              },
+              {
+                "label": "煤炭供需",
+                "impact": "不確定",
+                "text": "冬季補庫與國內產量下降提供進口誘因，但港口庫存回升及政策增供可能抵銷。",
+                "as_of": "2026-12-29",
+                "source_label": "Sxcoal",
+                "source_url": "https://en.sxcoal.com/news/detail/2137490938107875330"
+              }
+            ],
+            "next_release": {
+              "target_window": "2027-01-04（預計）",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "巴西穀物支撐與煤炭不確定性相抵；假期及最新實際成交資料不足。"
+            },
+            "short_term": {
+              "target_window": "2026-12-30～2027-01-12",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "巴西穀物支撐與煤炭不確定性相抵；假期及最新實際成交資料不足。"
+            },
+            "invalidation": "穀物實際出貨低於預期或煤炭進口急增",
+            "basis_note": "獨立公開供需因子定性推論，非指數實績；無公開數值授權。",
+            "review": "前期預估尚未到期；本期依新增礦砂、煤炭及區域貨盤證據更新。",
+            "month_outlook": {
+              "target_window": "2026-12-29～2027-01-29",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "巴西穀物支撐與煤炭不確定性相抵；假期及最新實際成交資料不足。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "range_note": "無已驗證公開量化授權及可靠月極值基準。",
+              "method_note": "定性情境，未做量化回測。失效條件：穀物實際出貨低於預期或煤炭進口急增",
+              "review": "前期一月預估尚未到期。"
+            }
+          }
+        },
+        {
+          "code": "BSI",
+          "as_of": "2026-12-24",
+          "status": "未有新發布",
+          "note": "最後確認發布日如上；年末停刊至1/3，預計1/4恢復。官方：https://www.balticexchange.com/en/data-services/market-information0/holidays---non-publications.html",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-29",
+            "summary": "區域貨盤偏弱，南美穀物提供緩衝",
+            "factors": [
+              {
+                "label": "區域貨盤",
+                "impact": "偏空",
+                "text": "美灣及北歐新貨詢盤不足，南美相對有韌性；小型船可用船位壓力仍在。",
+                "as_of": "2026-12-23",
+                "source_label": "CM Navigator",
+                "source_url": "https://cmnavigator.com/articles/freight-lite-23-12-2026"
+              },
+              {
+                "label": "巴西穀物",
+                "impact": "偏多",
+                "text": "ANEC預估12月玉米及豆粕出口較去年同期增加，可能吸收船位；非實際結算。",
+                "as_of": "2026-12-23",
+                "source_label": "Portal do Agronegócio / ANEC",
+                "source_url": "https://www.portaldoagronegocio.com.br/agricultura/soja/noticias/exportacoes-de-soja-podem-bater-recorde-de-113-79-milhoes-de-toneladas-em-2026-projeta-anec"
+              },
+              {
+                "label": "小宗貨物",
+                "impact": "偏空",
+                "text": "東南亞肥料及水泥貨運市場偏弱，印度洋相對較強。",
+                "as_of": "2026-12-22",
+                "source_label": "Ascent Bulk",
+                "source_url": "https://ascentbulk.com/news/ascent-bulk-drybulk-market-comments-week-50-2026/"
+              }
+            ],
+            "next_release": {
+              "target_window": "2027-01-04（預計）",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "區域貨盤偏弱，南美穀物提供緩衝；假期及最新實際成交資料不足。"
+            },
+            "short_term": {
+              "target_window": "2026-12-30～2027-01-12",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "區域貨盤偏弱，南美穀物提供緩衝；假期及最新實際成交資料不足。"
+            },
+            "invalidation": "美灣與亞洲小宗貨盤持續回升",
+            "basis_note": "獨立公開供需因子定性推論，非指數實績；無公開數值授權。",
+            "review": "前期預估尚未到期；本期依新增礦砂、煤炭及區域貨盤證據更新。",
+            "month_outlook": {
+              "target_window": "2026-12-29～2027-01-29",
+              "direction": "盤整",
+              "confidence": "低",
+              "rationale": "區域貨盤偏弱，南美穀物提供緩衝；假期及最新實際成交資料不足。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "range_note": "無已驗證公開量化授權及可靠月極值基準。",
+              "method_note": "定性情境，未做量化回測。失效條件：美灣與亞洲小宗貨盤持續回升",
+              "review": "前期一月預估尚未到期。"
+            }
+          }
+        },
+        {
+          "code": "BHSI",
+          "as_of": "2026-12-24",
+          "status": "未有新發布",
+          "note": "最後確認發布日如上；年末停刊至1/3，預計1/4恢復。官方：https://www.balticexchange.com/en/data-services/market-information0/holidays---non-publications.html",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-29",
+            "summary": "小型船貨盤不足且船位競爭",
+            "factors": [
+              {
+                "label": "區域貨盤",
+                "impact": "偏空",
+                "text": "美灣及北歐新貨詢盤不足，南美相對有韌性；小型船可用船位壓力仍在。",
+                "as_of": "2026-12-23",
+                "source_label": "CM Navigator",
+                "source_url": "https://cmnavigator.com/articles/freight-lite-23-12-2026"
+              },
+              {
+                "label": "小宗貨物",
+                "impact": "偏空",
+                "text": "東南亞肥料及水泥貨運市場偏弱，印度洋相對較強。",
+                "as_of": "2026-12-22",
+                "source_label": "Ascent Bulk",
+                "source_url": "https://ascentbulk.com/news/ascent-bulk-drybulk-market-comments-week-50-2026/"
+              }
+            ],
+            "next_release": {
+              "target_window": "2027-01-04（預計）",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "小型船貨盤不足且船位競爭；假期及最新實際成交資料不足。"
+            },
+            "short_term": {
+              "target_window": "2026-12-30～2027-01-12",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "小型船貨盤不足且船位競爭；假期及最新實際成交資料不足。"
+            },
+            "invalidation": "美灣新貨詢盤增加並吸收船位",
+            "basis_note": "獨立公開供需因子定性推論，非指數實績；無公開數值授權。",
+            "review": "前期預估尚未到期；本期依新增礦砂、煤炭及區域貨盤證據更新。",
+            "month_outlook": {
+              "target_window": "2026-12-29～2027-01-29",
+              "direction": "偏空",
+              "confidence": "低",
+              "rationale": "小型船貨盤不足且船位競爭；假期及最新實際成交資料不足。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "range_note": "無已驗證公開量化授權及可靠月極值基準。",
+              "method_note": "定性情境，未做量化回測。失效條件：美灣新貨詢盤增加並吸收船位",
+              "review": "前期一月預估尚未到期。"
+            }
+          }
+        },
+        {
+          "code": "SCFI",
+          "as_of": "2026-12-25",
+          "status": "未有新發布",
+          "note": "最後確認發布日如上；下一排程12/31。官方：https://www.sse.net.cn/index/singleIndex?indexType=scfi",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-29",
+            "summary": "節前需求與減班支撐，運能恢復為反向風險",
+            "factors": [
+              {
+                "label": "減班",
+                "impact": "偏多",
+                "text": "主要東西向航線有取消班次安排，但大部分仍照常，實際艙位減幅待確認。",
+                "as_of": "2026-12-18",
+                "source_label": "Drewry",
+                "source_url": "https://www.drewry.co.uk/supply-chain-advisors/cancelled-sailings-tracker?trk=article-ssr-frontend-pulse_little-text-block"
+              },
+              {
+                "label": "春節前需求",
+                "impact": "偏多",
+                "text": "長榮10月法說對春節前訂艙樂觀；實際近期裝載率未確認。",
+                "as_of": "2026-10-08",
+                "source_label": "工研院IEK轉載工商時報",
+                "source_url": "https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=15d80d7660044fe69059c3cbca8a94bd"
+              },
+              {
+                "label": "蘇伊士運能",
+                "impact": "不確定",
+                "text": "12/28船公司公布蘇伊士船期，若更多航線恢復短航程將釋放運力；船期非實際通航證明。",
+                "as_of": "2026-12-28",
+                "source_label": "Maersk船期",
+                "source_url": "https://www.maersklinelimited.com/schedules/portCalls?fromDate=2026-12-28&portGeoId=0DOPTVWPU73B2"
+              }
+            ],
+            "next_release": {
+              "target_window": "2026-12-31（公告排程）",
+              "direction": "偏多",
+              "confidence": "低",
+              "rationale": "節前需求與減班支撐，運能恢復為反向風險；假期及最新實際成交資料不足。"
+            },
+            "short_term": {
+              "target_window": "2026-12-30～2027-01-12",
+              "direction": "偏多",
+              "confidence": "低",
+              "rationale": "節前需求與減班支撐，運能恢復為反向風險；假期及最新實際成交資料不足。"
+            },
+            "invalidation": "訂艙轉弱或有效艙位增加",
+            "basis_note": "獨立公開供需因子定性推論，非指數實績；無公開數值授權。",
+            "review": "前期預估尚未到期；本期依新增礦砂、煤炭及區域貨盤證據更新。",
+            "month_outlook": {
+              "target_window": "2026-12-29～2027-01-29",
+              "direction": "偏多",
+              "confidence": "低",
+              "rationale": "節前需求與減班支撐，運能恢復為反向風險；假期及最新實際成交資料不足。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "range_note": "無已驗證公開量化授權及可靠月極值基準。",
+              "method_note": "定性情境，未做量化回測。失效條件：訂艙轉弱或有效艙位增加",
+              "review": "前期一月預估尚未到期。"
+            }
+          }
+        },
+        {
+          "code": "CCFI",
+          "as_of": "2026-12-25",
+          "status": "未有新發布",
+          "note": "最後確認發布日如上；下一排程12/31。官方：https://www.sse.net.cn/index/pubindex?indexType=ccfi",
+          "public_value_authorized": false,
+          "value": null,
+          "change_pct": null,
+          "license_url": null,
+          "analysis": {
+            "as_of": "2026-12-29",
+            "summary": "需求改善若傳至合約及其他航線可支撐，傳導較慢",
+            "factors": [
+              {
+                "label": "減班",
+                "impact": "偏多",
+                "text": "主要東西向航線有取消班次安排，但大部分仍照常，實際艙位減幅待確認。",
+                "as_of": "2026-12-18",
+                "source_label": "Drewry",
+                "source_url": "https://www.drewry.co.uk/supply-chain-advisors/cancelled-sailings-tracker?trk=article-ssr-frontend-pulse_little-text-block"
+              },
+              {
+                "label": "春節前需求",
+                "impact": "偏多",
+                "text": "長榮10月法說對春節前訂艙樂觀；實際近期裝載率未確認。",
+                "as_of": "2026-10-08",
+                "source_label": "工研院IEK轉載工商時報",
+                "source_url": "https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=15d80d7660044fe69059c3cbca8a94bd"
+              },
+              {
+                "label": "蘇伊士運能",
+                "impact": "不確定",
+                "text": "12/28船公司公布蘇伊士船期，若更多航線恢復短航程將釋放運力；船期非實際通航證明。",
+                "as_of": "2026-12-28",
+                "source_label": "Maersk船期",
+                "source_url": "https://www.maersklinelimited.com/schedules/portCalls?fromDate=2026-12-28&portGeoId=0DOPTVWPU73B2"
+              }
+            ],
+            "next_release": {
+              "target_window": "2026-12-31（公告排程）",
+              "direction": "偏多",
+              "confidence": "低",
+              "rationale": "需求改善若傳至合約及其他航線可支撐，傳導較慢；假期及最新實際成交資料不足。"
+            },
+            "short_term": {
+              "target_window": "2026-12-30～2027-01-12",
+              "direction": "偏多",
+              "confidence": "低",
+              "rationale": "需求改善若傳至合約及其他航線可支撐，傳導較慢；假期及最新實際成交資料不足。"
+            },
+            "invalidation": "長約重訂價未改善或整體出口需求轉弱",
+            "basis_note": "獨立公開供需因子定性推論，非指數實績；無公開數值授權。",
+            "review": "前期預估尚未到期；本期依新增礦砂、煤炭及區域貨盤證據更新。",
+            "month_outlook": {
+              "target_window": "2026-12-29～2027-01-29",
+              "direction": "偏多",
+              "confidence": "低",
+              "rationale": "需求改善若傳至合約及其他航線可支撐，傳導較慢；假期及最新實際成交資料不足。",
+              "public_range_authorized": false,
+              "range_basis_url": null,
+              "range_basis_label": null,
+              "low": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "high": {
+                "band": null,
+                "time_window": "未確認"
+              },
+              "range_note": "無已驗證公開量化授權及可靠月極值基準。",
+              "method_note": "定性情境，未做量化回測。失效條件：長約重訂價未改善或整體出口需求轉弱",
+              "review": "前期一月預估尚未到期。"
+            }
+          }
+        }
+      ],
+      "analysis_summary": "散裝礦砂與小型船貨盤偏弱，穀物提供緩衝；貨櫃節前需求與減班條件式支撐，運能回流為風險。",
+      "quality_note": "七項發布狀態已查核；散裝12/24、貨櫃12/25為最近發布日，無新值。未取得公開再發布授權及可信月極值模型，數值留空。",
+      "equity_summary": "長榮條件式偏多、慧洋盤整，均受非運價因素影響。",
+      "equity_impact": [
+        {
+          "code": "2603",
+          "target_window": "2026-12-29～2027-01-29",
+          "direction": "偏多",
+          "confidence": "低",
+          "headline": "長榮：節前貨櫃需求條件式支撐",
+          "reference_close": 261,
+          "reference_date": "2026-12-29",
+          "price_band": null,
+          "price_note": "收盤已核對證交所及Yahoo；無已驗證月極值模型，留空。",
+          "transmission": "若訂艙需求持續且有效運力收縮，運價可能支撐營收預期；現貨與長約、成本及航線組合均影響傳導。",
+          "lag": "營收／現金流反應視航次與合約重訂而定；本次無法驗證固定滯後天數。",
+          "other_factors": "12/24週報5/10週線黃金交叉但未帶量突破前高；12/29收盤回升。",
+          "scenarios": [
+            {
+              "label": "偏多",
+              "condition": "需求持續且有效艙位減少",
+              "impact": "市場營收預期可能改善，股價有機會偏強。"
+            },
+            {
+              "label": "中性",
+              "condition": "需求與運能均未明顯變化",
+              "impact": "可能維持盤整；等待股價與公布資料同步確認。"
+            },
+            {
+              "label": "偏空",
+              "condition": "出貨不振或供給增幅超過需求",
+              "impact": "運價支撐及獲利預期可能轉弱。"
+            }
+          ],
+          "invalidation": "若貨櫃供需條件未能延續，或股價與法人訊號明顯背離，撤回偏多判斷。",
+          "review": "前期月預估未到期。",
+          "sources": [
+            {
+              "source_label": "Yahoo收盤",
+              "source_url": "https://tw.stock.yahoo.com/quote/2603",
+              "as_of": "2026-12-29"
+            },
+            {
+              "source_label": "公開週K",
+              "source_url": "https://elchou002.github.io/shipping-stock-research/data/2603.json",
+              "as_of": "2026-12-24"
+            },
+            {
+              "source_label": "工研院IEK轉載工商時報",
+              "source_url": "https://ieknet.iek.org.tw/ieknews/news_open.aspx?nsl_id=15d80d7660044fe69059c3cbca8a94bd",
+              "as_of": "2026-10-08"
+            }
+          ]
+        },
+        {
+          "code": "2637",
+          "target_window": "2026-12-29～2027-01-29",
+          "direction": "盤整",
+          "confidence": "低",
+          "headline": "慧洋：反彈但中小型船貨盤仍有壓力",
+          "reference_close": 88.2,
+          "reference_date": "2026-12-29",
+          "price_band": null,
+          "price_note": "收盤已核對證交所及Yahoo；無已驗證月極值模型，留空。",
+          "transmission": "Panamax、Supramax 等市場的可用船位與貨源影響新租約；公司船舶配置、長約及費率調整時間會稀釋或延後影響。",
+          "lag": "合約續約、交船及營收認列各異；尚無足夠公開資料估計固定滯後。",
+          "other_factors": "12/24週報仍低於5/10/20週線；12/29反彈，尚未確認週線突破。",
+          "scenarios": [
+            {
+              "label": "偏多",
+              "condition": "節後穀物、煤炭或小宗貨盤改善、供船收緊",
+              "impact": "新租約與獲利預期可能回暖。"
+            },
+            {
+              "label": "中性",
+              "condition": "節後成交平穩，但需求未見持續成長",
+              "impact": "股價可能盤整，須等待後續確認。"
+            },
+            {
+              "label": "偏空",
+              "condition": "節後貨源仍疲弱且船舶供給充足",
+              "impact": "續約和獲利預期可能持續承壓。"
+            }
+          ],
+          "invalidation": "若節後中小型船貨盤持續改善且股價轉強，盤整偏弱假設失效。",
+          "review": "前期月預估未到期。",
+          "sources": [
+            {
+              "source_label": "Yahoo收盤",
+              "source_url": "https://tw.finance.yahoo.com/quote/2637",
+              "as_of": "2026-12-29"
+            },
+            {
+              "source_label": "公開週K",
+              "source_url": "https://elchou002.github.io/shipping-stock-research/data/2637.json",
+              "as_of": "2026-12-24"
+            },
+            {
+              "source_label": "自由財經／公司說明",
+              "source_url": "https://ec.ltn.com.tw/article/breakingnews/5662118",
+              "as_of": "2026-12-03"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
