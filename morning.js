@@ -16,10 +16,10 @@
   const str=(v,fallback="—")=>typeof v==="string"&&v.trim()?v:typeof v==="number"&&Number.isFinite(v)?String(v):fallback;
   const dateOk=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s);
   const fmtTime=s=>{if(!s)return "未確認";const v=new Date(s);return Number.isNaN(v.getTime())?"未確認":new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",dateStyle:"medium",timeStyle:"short",hourCycle:"h23"}).format(v);};
-  let entries=[],errors=[];
+  let entries=[],errors=[],loading=false;
   const safeUrl=s=>{try{const u=new URL(s);return u.protocol==="https:"&&!u.username&&!u.password?u.href:null;}catch{return null;}};
   async function get(kind){
-    const r=await fetch(files[kind],{cache:"no-cache"});
+    const r=await fetch(files[kind],{cache:"no-store"});
     if(!r.ok)throw Error("HTTP "+r.status);
     const d=await r.json();
     if(d.schema_version!==1||d.stock_code!=="2637"||d.kind!==kind||!Array.isArray(d.entries))throw Error("JSON schema");
@@ -32,8 +32,17 @@
     for(const kind of Object.keys(files)){
       const latest=entries.find(e=>e.kind===kind);
       const card=el("div",null,"morning-status-item");
-      card.append(el("span",title[kind],"sub"),el("strong",latest?latest.report_date:"等待首次同步"));
+      const label=el("span",title[kind],"sub");
+      if(latest){const badge=el("span","待確認","morning-read-state");badge.dataset.morningUnread=kind;label.append(badge);}
+      card.append(label,el("strong",latest?latest.report_date:"等待首次同步"));
       card.append(el("p",latest?statusText[latest.status]+" · "+(latest.as_of?"行情截止 "+latest.as_of:"行情未確認"):(errors.includes(kind)?"載入失敗，請稍後重試":"尚無已刊登版本"),"sub"));
+      if(latest){
+        card.append(el("p","發布："+fmtTime(latest.generated_at),"sub"));
+        const button=el("button","閱讀此報告","morning-read-button");button.type="button";
+        button.setAttribute("aria-label","閱讀 "+title[kind]+" 最新版本");
+        button.addEventListener("click",()=>openLatest(latest));
+        card.append(button);
+      }
       box.append(card);
     }
     $("morning-status").textContent=errors.length
@@ -72,8 +81,8 @@
     if(sources.length){box.append(el("h4","公開資料來源"));const list=el("ul",null,"morning-sources");for(const s of sources){const li=el("li"),a=el("a",str(s.label,"公開來源"));a.href=safeUrl(s.url);a.target="_blank";a.rel="noopener noreferrer";li.append(a,document.createTextNode(s.date?" · "+s.date:""));list.append(li);}box.append(list);}
     if(entry.archive_note)box.append(el("p",entry.archive_note,"small"));
   }
-  function changeFilter(){
-    const kind=$("morning-kind").value, sel=$("morning-history"), previous=sel.value;
+  function changeFilter(preferred){
+    const kind=$("morning-kind").value, sel=$("morning-history"), previous=typeof preferred==="string"?preferred:sel.value;
     const subset=entries.filter(e=>kind==="all"||kind===e.kind);
     sel.replaceChildren();
     for(const e of subset){const opt=el("option",e.report_date+" · "+title[e.kind]+" · "+statusText[e.status]+" · "+fmtTime(e.generated_at));opt.value=e.key;sel.append(opt);}
@@ -83,11 +92,36 @@
     else if(subset.length)sel.value=subset[0].key;
     renderReport(subset.find(e=>e.key===sel.value));
   }
-  $("morning-kind").addEventListener("change",changeFilter);
-  $("morning-history").addEventListener("change",()=>renderReport(entries.find(e=>e.key===$("morning-history").value)));
-  Promise.allSettled(Object.keys(files).map(get)).then(results=>{
-    entries=sorted(results.flatMap((r,i)=>{if(r.status==="fulfilled")return r.value.items;errors.push(Object.keys(files)[i]);return [];}));
-    renderStatus();changeFilter();
-    results.forEach((r,i)=>{if(r.status==="fulfilled")window.ResearchUnread?.record(Object.keys(files)[i],r.value.payload)});
+  function acknowledge(entry){
+    if(entry)window.ResearchUnread?.markMorning?.(entry.kind,entry.id,entry.generated_at);
+  }
+  function openLatest(entry){
+    // Select and actually render the chosen report before acknowledging this feed.
+    $("morning-kind").value=entry.kind;
+    changeFilter(entry.key);
+    acknowledge(entries.find(e=>e.key===$("morning-history").value));
+  }
+  $("morning-kind").addEventListener("change",()=>changeFilter());
+  $("morning-history").addEventListener("change",()=>{
+    const selected=entries.find(e=>e.key===$("morning-history").value);
+    renderReport(selected);acknowledge(selected);
   });
+  async function refresh(){
+    if(loading)return;
+    loading=true;
+    try{
+      const kinds=Object.keys(files),results=await Promise.allSettled(kinds.map(get));
+      errors=[];
+      // Preserve the last successfully loaded report if a subsequent refresh fails.
+      entries=sorted(results.flatMap((r,i)=>{
+        if(r.status==="fulfilled")return r.value.items;
+        errors.push(kinds[i]);return entries.filter(e=>e.kind===kinds[i]);
+      }));
+      renderStatus();changeFilter();
+      results.forEach((r,i)=>{if(r.status==="fulfilled")window.ResearchUnread?.record(kinds[i],r.value.payload)});
+      window.ResearchUnread?.paint?.();
+    }finally{loading=false;}
+  }
+  window.addEventListener("research:morning-update",refresh);
+  refresh();
 })();

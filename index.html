@@ -148,6 +148,11 @@ html{scroll-behavior:auto}
 .top nav a.research-unread{color:#ffb3b3;font-weight:750}
 .research-unread-nav-dot{display:inline-block;width:7px;height:7px;margin-left:5px;border-radius:50%;background:#ff8585;color:transparent;font-size:0;overflow:hidden;flex-shrink:0}
 .portal-unread-hint{margin:0;font-size:13px;color:var(--muted)}
+.portal-card.feature.primary .morning-home-status{font-size:13px;margin-top:12px;line-height:1.6;color:#fff}
+.morning-read-state{display:inline-block;margin-left:8px;padding:2px 6px;border-radius:5px;background:#e5ecee;color:#395761;font-size:12px;font-weight:650;vertical-align:middle}
+.morning-read-state[data-unread="true"]{background:#fff0ef;color:#a31622;border:1px solid #ffd1d1}
+.morning-status-item .morning-read-button{display:block;width:100%;margin-top:12px;min-height:38px;cursor:pointer;border:1px solid #0a777b;border-radius:7px;background:#fff;color:#09555a;font:inherit;font-size:14px;font-weight:650}
+.morning-read-button:hover{background:#edf7f7}.morning-read-button:focus-visible{outline:3px solid #28a8a6;outline-offset:3px}
 @media(max-width:620px){.portal-intro{align-items:flex-start;flex-direction:column;gap:4px}.research-unread-badge{margin-left:6px}}
 
 </style></head>
@@ -155,9 +160,9 @@ html{scroll-behavior:auto}
 <header class="top"><div class="wrap"><a class="brand" href="#home">航運股研究</a><nav aria-label="網站導覽"><a href="#home">首頁</a><a href="#morning">慧洋晨報</a><a href="#overview">個股週K</a><a href="#weekly-auto">週線比較</a><a href="#freight">運價</a><a href="#watch">跨年研究</a><a href="#sources">資料來源</a></nav></div></header>
 <section class="hero portal-hero" id="page-hero"><div class="wrap"><div><h1>航運股研究</h1><p class="hero-market">長榮 2603 × 慧洋-KY 2637</p><p class="hero-desc">晨報、週K、運價與行情展望，在同一個研究入口持續追蹤。</p></div><div class="stamp">兩檔週K共同資料截止（非即時）<strong id="auto-stamp">讀取中</strong></div></div></section>
 <main class="wrap main">
-<section id="home" data-view="home" aria-labelledby="portal-heading"><div class="portal-intro"><h2 id="portal-heading">研究專區</h2><p class="portal-unread-hint">紅色標題表示有未讀更新，進入專區即恢復原色。</p></div>
+<section id="home" data-view="home" aria-labelledby="portal-heading"><div class="portal-intro"><h2 id="portal-heading">研究專區</h2><p class="portal-unread-hint">紅色標題表示有未讀更新。慧洋晨報須分別點閱；其他專區進入即標記已讀。</p></div>
 <div class="portal-feature-grid">
-<a class="portal-card feature primary" href="#morning"><div><h3>慧洋晨報</h3><p>每日股價、技術面、法人籌碼、主要外資分點與成本帶、航運指標及產業研究。</p></div><div class="portal-card-bottom"><strong>每日 05:00・05:30</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
+<a class="portal-card feature primary" href="#morning"><div><h3>慧洋晨報</h3><p>每日股價、技術面、法人籌碼、主要外資分點與成本帶、航運指標及產業研究。</p><p class="morning-home-status" id="morning-home-status" aria-live="polite">正在查核最新發布與未讀狀態…</p></div><div class="portal-card-bottom"><strong>每日 05:00・05:30</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
 <a class="portal-card feature secondary" href="#overview"><div><h3>個股行情與週K</h3><p>長榮與慧洋各自的週K圖、均線、趨勢線、突破訊號及完整易讀研究週報。</p></div><div class="portal-card-bottom"><strong>每週六 08:00</strong><span class="portal-arrow" aria-hidden="true">→</span></div></a>
 </div>
 <div class="portal-grid">
@@ -176,7 +181,7 @@ html{scroll-behavior:auto}
 <section class="section route-section" id="morning" data-view="morning" aria-labelledby="morning-heading" hidden>
   <div class="sectionhead"><h2 id="morning-heading">慧洋-KY 2637 晨報</h2><span class="sub">每日 05:00 · 05:30｜台灣時間</span></div>
   <article class="card">
-    <div class="morning-status-grid" id="morning-latest" aria-label="各晨報最新版本"></div>
+    <p class="small">05:00 與 05:30 晨報各自保留未讀狀態。點選「閱讀此報告」或選取最新報告版本才標記該份已讀。</p><div class="morning-status-grid" id="morning-latest" aria-label="各晨報最新版本"></div>
     <p id="morning-status" class="sub" role="status" aria-live="polite">正在載入晨報及歷史紀錄…</p>
     <div class="morning-toolbar">
       <label for="morning-kind">報告類型</label>
@@ -259,6 +264,11 @@ window.addEventListener("resize",draw);draw();
 const routes={morning:["morning","morning_update"],overview:["2603","2637"],"weekly-auto":["2603","2637"],freight:["freight"],watch:["daily","weekly"]};
 const files={morning:"data/2637-morning.json",morning_update:"data/2637-morning-update.json","2603":"data/2603.json","2637":"data/2637.json",freight:"data/cross-year-freight.json",daily:"data/cross-year-daily.json",weekly:"data/cross-year-weekly.json"};
 const prefix="shipping-stock-research:read:v1:";
+const morningPrefix="shipping-stock-research:read:v2:";
+const morningFeeds=routes.morning;
+const isMorning=feed=>morningFeeds.includes(feed);
+const storageKey=(route,feed)=>(route==="morning"?morningPrefix:prefix)+route+":"+feed;
+const formatTime=value=>new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Taipei",dateStyle:"medium",timeStyle:"medium",hourCycle:"h23"}).format(new Date(value));
 const loaded=Object.create(null),latest=Object.create(null),memory=Object.create(null);
 let active="home",checking=false,lastCheck=Date.now();
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -286,16 +296,27 @@ function version(feed,d){
  const e=entries[0];return [e.id||e[dateField],e[dateField],e[timeField],digest(e)].join("|");
 }
 function read(route,feed){
- const k=prefix+route+":"+feed;
+ const k=storageKey(route,feed);
  if(has(memory,k))return memory[k];
  try{return localStorage.getItem(k)}catch{return null}
 }
 function save(route,feed,v){
- const k=prefix+route+":"+feed;
+ const k=storageKey(route,feed);
  try{localStorage.setItem(k,v);delete memory[k]}catch{memory[k]=v;/* session fallback if storage is unavailable */}
 }
+function unreadFeed(route,feed){
+ return Boolean(latest[feed]&&read(route,feed)!==latest[feed]);
+}
 function unread(route){
- return (routes[route]||[]).some(feed=>latest[feed]&&read(route,feed)!==latest[feed]);
+ return (routes[route]||[]).some(feed=>unreadFeed(route,feed));
+}
+function morningCount(){
+ return morningFeeds.filter(feed=>unreadFeed("morning",feed)).length;
+}
+function morningTime(v){return v?.split("|")[2]}
+function updateLatest(feed,v){
+ if(isMorning(feed)&&latest[feed]&&v&&Date.parse(morningTime(v))<Date.parse(morningTime(latest[feed])))return;
+ if(v!==null||!has(latest,feed))latest[feed]=v;
 }
 const labels=[];
 for(const route of Object.keys(routes)){
@@ -309,14 +330,33 @@ for(const route of Object.keys(routes)){
 function paint(){
  for(const {route,link,badge} of labels){
   const value=unread(route);link.classList.toggle("research-unread",value);badge.hidden=!value;
+  if(route==="morning")badge.textContent=morningCount()+" 份未讀";
+ }
+ const known=morningFeeds.filter(feed=>Boolean(latest[feed]));
+ const count=morningCount(),meta=document.getElementById("morning-home-status");
+ if(meta){
+  const times=known.map(feed=>Date.parse(morningTime(latest[feed]))).filter(Number.isFinite);
+  meta.textContent=times.length?"最後更新："+formatTime(Math.max(...times))+"｜未讀 "+count+" 份"+(known.length<2?"（部分資料待確認）":""):"尚未取得最新晨報狀態";
+ }
+ for(const badge of document.querySelectorAll("[data-morning-unread]")){
+  const feed=badge.dataset.morningUnread,knownFeed=Boolean(latest[feed]),value=unreadFeed("morning",feed);
+  badge.textContent=!knownFeed?"待確認":value?"未讀":"已讀";
+  badge.dataset.unread=String(value);
  }
 }
 function acknowledge(route){
+ if(route==="morning")return; // Morning reports are acknowledged one by one.
  for(const feed of routes[route]||[]){if(loaded[feed]&&loaded[feed]===latest[feed])save(route,feed,loaded[feed])}
+}
+function markMorning(feed,id,generatedAt){
+ if(active!=="morning"||!isMorning(feed)||!loaded[feed]||loaded[feed]!==latest[feed])return false;
+ const [currentId,,currentTime]=loaded[feed].split("|");
+ if(id!==currentId||generatedAt!==currentTime)return false;
+ save("morning",feed,loaded[feed]);paint();return true;
 }
 function record(feed,payload){
  try{
-  const v=version(feed,payload);loaded[feed]=v;latest[feed]=v;
+  const v=version(feed,payload);loaded[feed]=v;updateLatest(feed,v);
   if((routes[active]||[]).includes(feed))acknowledge(active);
   paint();
  }catch{/* do not mark an invalid or unavailable publication as read */}
@@ -326,29 +366,32 @@ function enter(route){
  // If the home-page check has found a new version since the content was loaded,
  // reload the requested section before acknowledging it; never mark stale content as read.
  if((routes[route]||[]).some(feed=>latest[feed]&&latest[feed]!==loaded[feed])){
-  location.reload();return;
+  if(route==="morning"){window.dispatchEvent(new Event("research:morning-update"));paint();}
+  else{location.reload();return;}
  }
  acknowledge(route);paint();
- if(route==="home"&&Date.now()-lastCheck>=30000)check();
+ if((route==="home"||route==="morning")&&Date.now()-lastCheck>=30000)check();
 }
 async function check(){
- if(checking||active!=="home"||document.hidden)return;
+ if(checking||(active!=="home"&&active!=="morning")||document.hidden)return;
  checking=true;lastCheck=Date.now();
  try{
-  const result=await Promise.allSettled(Object.entries(files).map(async ([feed,path])=>{
+  const selected=Object.entries(files).filter(([feed])=>active==="home"||isMorning(feed));
+  const result=await Promise.allSettled(selected.map(async ([feed,path])=>{
    const res=await fetch(path,{cache:"no-store"});if(!res.ok)throw Error("HTTP "+res.status);
    return [feed,version(feed,await res.json())];
   }));
-  if(active!=="home"||document.hidden)return;
-  for(const item of result){if(item.status==="fulfilled"){const [feed,v]=item.value;if(v!==null||!has(latest,feed))latest[feed]=v;}}
+  if((active!=="home"&&active!=="morning")||document.hidden)return;
+  for(const item of result){if(item.status==="fulfilled"){const [feed,v]=item.value;updateLatest(feed,v);}}
   paint();
+  if(active==="morning"&&morningFeeds.some(feed=>latest[feed]&&loaded[feed]!==latest[feed]))window.dispatchEvent(new Event("research:morning-update"));
  }finally{checking=false}
 }
-window.addEventListener("storage",e=>{if(e.key===null||e.key.startsWith(prefix))paint()});
+window.addEventListener("storage",e=>{if(e.key===null||e.key.startsWith(prefix)||e.key.startsWith(morningPrefix))paint()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastCheck>=30000)check()});
 window.addEventListener("focus",()=>{if(Date.now()-lastCheck>=30000)check()});
 setInterval(check,120000);
-window.ResearchUnread=Object.freeze({record,enter});
+window.ResearchUnread=Object.freeze({record,enter,markMorning,paint});
 })();
 </script>
 
@@ -379,4 +422,4 @@ window.ResearchUnread=Object.freeze({record,enter});
   openView(false);
 })();
 </script>
-<script src="morning.js?v=morning-times-20261230" defer></script><script src="weekly.js?v=unread-20261228" defer></script><script src="cross-year.js?v=unread-20261228" defer></script><script src="freight.js?v=unread-20261228" defer></script></body></html>
+<script src="morning.js?v=morning-unread-v2-20270101" defer></script><script src="weekly.js?v=unread-20261228" defer></script><script src="cross-year.js?v=unread-20261228" defer></script><script src="freight.js?v=unread-20261228" defer></script></body></html>
